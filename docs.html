@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-world="peaks">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docs | OFFMODEL</title>
+<meta name="description" content="How to talk to OFFMODEL, what happens to your chats, and how the Pons terminal scores a launch.">
+<meta name="theme-color" content="#0a1533">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/page.css">
+<script type="module">import { fillFooters } from "./src/links.js"; import "./src/connect.js"; fillFooters();</script>
+<script type="module" src="src/backdrop.js"></script>
+</head>
+<body>
+<news-band></news-band>
+<header>
+  <span class="tools"><a class="mark" href="./">OFFMODEL</a></span>
+  <span class="tools" data-links><a href="./#pons">Pons<span class="wide">&nbsp;terminal</span></a><a href="launch.html">Launch</a><a href="agents.html">Agents</a><a href="nft.html">Model NFT</a><a href="market.html" aria-label="MODEL Marketplace">Market</a><a href="economy.html">Economy</a><a href="dashboard.html">Dashboard</a><a href="docs.html" aria-current="page">Docs</a><a href="developers.html" aria-label="Developers">Dev<span class="wide">elopers</span></a></span>
+  <span class="tools"><a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a><button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button></span>
+</header>
+<main class="page">
+  <h1>How he works</h1>
+  <div class="sheet">
+  <nav class="toc" aria-label="On this page"><a href="#talk">Talking</a><a href="#keep">Your chats</a><a href="#files">Files</a><a href="#answers">Free answers</a><a href="#burn">Burning</a><a href="#cards">xMODEL cards</a><a href="#launch">Launching a coin</a><a href="#terminal">The terminal</a><a href="#ranking">The early ten</a><a href="#agents">Agent coins</a><a href="#along">Phone and watch</a><a href="#anywhere">In your own apps</a><a href="#data">Where numbers come from</a><a href="#limits">Limits</a></nav>
+  <div class="text">
+    <section id="talk">
+      <h2>Talking</h2>
+      <p>Type a question and press Enter, or tap the microphone and talk. He eats the letters, answers out loud and throws the words back at you. Write in English or Chinese; any other language gets an English answer. When a question needs more room, a link under the reply opens the full written answer.</p>
+      <dl>
+        <dt>Model</dt><dd>Sonnet 5.6 and Haiku 5.5 are open to everyone. Haiku is the lighter one and usually quicker. Opus 5.6 is locked until a wallet <a href="#burn">burns for it</a>. When Opus or Sonnet declines a question, another Claude model may answer it instead, and the page says so.</dd>
+        <dt>Temper</dt><dd>The curve next to the model. Cold is short and literal, Lucid is clear, Saturated argues with you. The colours follow.</dd>
+        <dt>Microphone</dt><dd>Your browser turns speech into text and puts it in the box, where you can still change it. Nothing is sent before you press Ask. Most browsers send the sound to their maker, such as Google or Apple, to do this; we never get it. While he listens you can switch the language. Works in Chrome, Edge, Safari and Samsung Internet; elsewhere, use the microphone on your keyboard.</dd>
+        <dt>Log</dt><dd>The whole chat as text, with a button to copy it.</dd>
+        <dt>Sound</dt><dd>An old man, spoken by a voice already on your device, with a machine growling the same syllables under him. The man differs from device to device; the machine does not. The switch is always in the Chats menu, and on a wide screen in the header too.</dd>
+      </dl>
+      <p>If a reply is marked as offline, Claude did not answer. What you read then comes from a small set of rules and the live board, and it says so.</p>
+    </section>
+    <section id="keep">
+      <h2>Your chats</h2>
+      <p>Choose before your first message. The choice is locked once a chat has started.</p>
+      <dl>
+        <dt>Saved</dt><dd>Kept in this browser only, up to 50 chats. We have no copy, so another device will not show them. File names are saved, file contents are not.</dd>
+        <dt>Temporary</dt><dd>Never written down. Gone when you close the tab or start a new chat.</dd>
+        <dt>Private</dt><dd>Temporary, and email addresses, phone numbers, long card or account numbers, wallet private keys and common kinds of API key are replaced before your text and file names leave the browser. The log shows what he received. He only speaks if your device has a voice of its own, because some browser voices are read out by a server. For the same reason the microphone stays shut unless your browser can listen without sending the sound away.</dd>
+      </dl>
+      <p>Private mode is a filter for common formats, not anonymity. It misses names, addresses, passwords and seed phrases, it cannot look inside pictures or PDFs, and Claude still reads everything it leaves in. Never type a seed phrase or a private key here, in any mode. In every mode your messages pass through our server to Anthropic, which has its own retention rules. Our code does not store them.</p>
+    </section>
+    <section id="files">
+      <h2>Files</h2>
+      <p>Press +, drop a file on the page, or paste a picture. Up to three at a time.</p>
+      <dl>
+        <dt>Pictures</dt><dd>Made smaller in your browser first, to at most 1280 pixels on the long side.</dd>
+        <dt>PDFs</dt><dd>Up to 2.5 MB each, and about twenty full pages in one chat. He says so when it is too much.</dd>
+        <dt>Text and code</dt><dd>The first 60,000 characters.</dd>
+      </dl>
+    </section>
+    <section id="answers">
+      <h2>Free answers</h2>
+      <p>Everyone gets five. Until burning opens, five more come every day at midnight UTC. After that the five are all there is for free, and burning gets you more. The number next to Ask counts down, and the <a href="dashboard.html">dashboard</a> shows the same count.</p>
+      <p>If Claude fails or refuses, or your file is too long, you get that answer back; a bought one at most five times a day. A question you interrupt still counts, because Claude is already working on it. The terminal's own commands, the agents page and the MCP server cost nothing at all.</p>
+      <p>Two more limits keep the bill in one piece: 60 free answers a day for everyone behind one network address, and a daily total for the whole site. When one of them is reached, he says which.</p>
+    </section>
+    <section id="burn">
+      <h2>Burning for more</h2>
+      <p>Hold 50,000 $OFFMODEL, burn them on the <a href="dashboard.html">dashboard</a>, and your wallet gets 15 answers. This opens some time after $OFFMODEL has launched. The dashboard says whether it is open; send or burn nothing before it does. The dashboard burns 50,000 at a time, as often as you like, or 500,000 once, to open Opus. A burn you send some other way counts in full steps of 50,000. The answers belong to the wallet, so they follow it to any browser where you sign in. They have no end date, but they live on our server and end if this site does.</p>
+      <dl>
+        <dt>Opus</dt><dd>A single burn of 500,000 $OFFMODEL opens Opus 5.6 for that wallet, for as long as this site runs, and brings its 150 answers with it. Several smaller burns do not add up to it. An Opus answer uses up one answer, like any other. Until the coin has launched, nobody can open Opus.</dd>
+        <dt>Who does it</dt><dd>You. Your own wallet shows the burn and asks you to confirm it. We never hold your coins and cannot move them.</dd>
+        <dt>What burned means</dt><dd>Gone for good. A coin without a burn function goes to an address nobody can open, and the dashboard says so. Nobody can return the coins, and answers cannot be turned back into coins or money.</dd>
+        <dt>What it costs</dt><dd>The coins, plus the network fee in ETH on Robinhood Chain.</dd>
+        <dt>If the page closes</dt><dd>It carries on when you come back. If answers are still missing, "Burned already, but no answers?" looks through your last two weeks on the chain. One burn counts once.</dd>
+        <dt>Signing in</dt><dd>A message, not a transaction. It is free and gives no access to your coins. We will never ask for a seed phrase or a private key.</dd>
+      </dl>
+      <h3 id="wallet">Connecting a wallet</h3>
+      <p>Press Connect wallet at the top of any page. The drawer lists the wallets in your browser, and Robinhood Wallet, which is a phone app without a browser extension. Until codes are switched on here, you reach it by opening this site in the browser inside the app, and the drawer shows how. Any other phone wallet with a browser of its own works the same way.</p>
+      <p>Once codes are on, the drawer shows one to scan when you sit at a computer and a button when you are on the phone. Then a second line appears for other phone wallets that can use Robinhood Chain.</p>
+      <p>Codes run over WalletConnect, a relay between this page and your phone. What passes through is encrypted from end to end, but the relay sees your network address, as any server does. It is only contacted when you ask for a phone wallet.</p>
+      <h3>What we keep</h3>
+      <p>Two cookies that only this site can read: a random number that counts your free answers, and, after you sign in, your wallet address for a week. On the server: how many answers that number has used, a scrambled form of your network address for two days, and for a wallet its answers left, its answers per day, its burns and whether Opus is open. For the <a href="economy.html">economy page</a> we add up answers and what they cost, without saying whose they were, and list the last burns without the wallet. Every burn is public on the chain anyway. Never your questions.</p>
+    </section>
+    <section id="cards">
+      <h2>xMODEL cards</h2>
+      <p>xMODEL is a set of 1,000 cards with robot heads, as NFTs on Robinhood Chain: 550 Common, 270 Uncommon, 130 Rare, 40 Epic and 10 Legendary. They come out of the chests on the <a href="nft.html">Model NFT</a> page. Only the Legendary ones can also be bought directly. The page opens some time after $OFFMODEL has launched, and its page says whether it is open. Until it opens no card exists, and the chests there are practice: they burn nothing and win nothing.</p>
+      <dl>
+        <dt>What a chest costs</dt><dd>100,000 $OFFMODEL for five at the start, burned for good. The price can only go down, and the Model NFT page shows it. You sign three times: to allow exactly that amount, to burn it, and a few seconds later to open the chests, unless somebody behind you has opened them already. The network fee in ETH comes on top. Coins burned for chests buy no answers, and they do not open Opus.</dd>
+        <dt>Your chances</dt><dd>Each card that is still inside is equally likely. In the very first chest the chance of a Legendary is 1%, of an Epic 4%, of a Rare 13%, of an Uncommon 27% and of a Common 55%. Every card that leaves changes the odds, and the Model NFT page shows them as they are now. Most chests hold a Common, and most cards may never be worth what a chest costs. In some countries this counts as gambling: do not play where it is not allowed, or if you are a minor.</dd>
+        <dt>Buying a Legendary directly</dt><dd>A Legendary that nobody owns yet can be bought in the <a href="market.html">market</a>, at a price the contract sets: 2 ETH at the start. We can ask more later, but never less than that first price. The other 990 cards cannot be bought from us. A card that is bought leaves the chests, so the chance of a Legendary falls. Chests that are already paid for are opened first, with the odds they had, and nobody can take a card out of a draw. The ETH goes to our treasury wallet. That also means that a purchase by ourselves would cost us only the network fee, so look at the market under Activity: it lists every direct purchase and the wallet that made it.</dd>
+        <dt>Who draws</dt><dd>A public random number from <a href="https://docs.drand.love/" target="_blank" rel="noopener">drand</a>, published every three seconds by a group of independent organizations. When you pay, the contract writes down a number that does not exist yet, at least nine seconds ahead. It checks the signature of that number itself, so neither you nor we can choose or guess a card.</dd>
+        <dt>If the page closes</dt><dd>Your chests wait and never expire. They open in the order they were paid for, by anyone who presses the button, and the cards always go to the wallet that paid.</dd>
+        <dt>Staking</dt><dd>A staked card stays in your wallet but cannot be moved or sold. Each one gives five free answers once every seven days, the first five right away. You collect them under Yours on the <a href="market.html#mine">market</a>, and weeks you skip do not add up. The seven days belong to the card, not to its holder: after a sale the buyer may have to wait. You can unstake at any time. The answers come from this site, not from the contract, so they end if this site does.</dd>
+        <dt>Buying and selling</dt><dd>In <a href="market.html">MODEL Marketplace</a>, for ETH, through the contract. A card stays with its seller until it is sold. If the house takes a part of a sale, the seller sees how much before listing. We do not promise that anybody buys.</dd>
+        <dt>Who sees it</dt><dd>Everyone. Draws, holders and sales are public on the chain. Our account on X will also announce opened chests, with the card, its picture and a shortened wallet address.</dd>
+        <dt>What we can change</dt><dd>In the contract, three things. The price of the chests can go down, announced a day ahead and never below a tenth of the first price. The price of a Legendary bought directly can change, but never below the first one. And the pictures can move to another address until we lock that for good. We cannot make more cards, take or change one, choose what a chest holds, or stop the chests. The answers for staked cards are not in the contract: they come from this site, and we can change or end them. No outside company has audited the contract.</dd>
+      </dl>
+    </section>
+    <section id="launch">
+      <h2>Launching a coin</h2>
+      <p>On the <a href="launch.html">launch page</a> you give a coin a name, a ticker and a picture, and your own wallet puts it on Pons. We write the transaction and rehearse it first, so you see the exact cost before you sign. We never hold your ETH and cannot launch anything for you.</p>
+      <dl>
+        <dt>What it costs</dt><dd>The launch fee of Pons, 0.0005 ETH when this was written, plus the network fee. If you want to be the first buyer, that amount too. This site takes nothing.</dd>
+        <dt>What you get</dt><dd>You are its creator. Of the 1% that every trade pays, 0.70% is yours and 0.30% goes to Pons. You can add a creator tax of up to 10%, which every buyer and seller pays on top. Pons credits your share from time to time, and you claim it with your wallet.</dd>
+        <dt>What cannot be undone</dt><dd>All of it. After the launch nobody can change or delete a coin, its name, its text or the address of its picture. The picture itself is a file on this site, so it lasts as long as the site does. We can take it down, and copies of it are then gone from here within two days.</dd>
+        <dt>What we turn away</dt><dd>Before you sign, Claude looks once at the picture and the words. Sexual pictures, hate, cruelty, real people, other companies' brands and promises of profit are refused. So are the tickers of the real shares on this chain and of about twenty large coins, and anything that looks like OFFMODEL. He can be wrong both ways.</dd>
+        <dt>What we keep</dt><dd>Of a launched coin: the picture, the words and the wallet that launched it. All but the picture is public on the chain anyway. Of a coin you check and do not launch: the words and your wallet address for three days, and the picture for four, at an address only you are shown. We also count checks per wallet and per scrambled network address, for two days.</dd>
+      </dl>
+      <p>Most new coins are hardly traded and fall to almost nothing. Being listed on our page is no recommendation.</p>
+    </section>
+    <section id="terminal">
+      <h2>The terminal</h2>
+      <p>Scroll down, or press Pons terminal. The glass comes apart, he splits in two, and the board sits between the halves. Scroll up from the top, press Escape or use the link to go back.</p>
+      <p>The line at the bottom takes commands. Anything that is not a command is a question for him, and he answers with the current board in front of him.</p>
+      <dl>
+        <dt>top</dt><dd>The early ten</dd>
+        <dt>new</dt><dd>The newest launches that have traded</dd>
+        <dt>busy</dt><dd>The most volume in the last hour</dd>
+        <dt>stocks</dt><dd>Tokenized stocks and funds a launch can be paired with</dd>
+        <dt>open &lt;name&gt;</dt><dd>One token, by its number in the list, ticker or address. If it is not on the board, the whole chain is searched, and the answer says whether Pons launched it.</dd>
+        <dt>agents</dt><dd>The ten agent coins in short</dd>
+        <dt>pons</dt><dd>The PONS token</dd>
+        <dt>offmodel</dt><dd>Our own token</dd>
+        <dt>refresh</dt><dd>Reads the board again. The line at the top says how old it is.</dd>
+        <dt>clear, back</dt><dd>Empty the terminal, or leave it</dd>
+      </dl>
+    </section>
+    <section id="ranking">
+      <h2>The early ten</h2>
+      <p>The score is arithmetic on public numbers. It describes the last hour. It does not predict the next one, and it is not advice to buy or sell anything. Most launches go to zero, including ones that scored well.</p>
+      <table>
+        <thead><tr><th>Part</th><th>Points</th><th>What earns them</th></tr></thead>
+        <tbody>
+          <tr><td>Money</td><td>30</td><td>Real money in the pool. Half the points at $1,500, about 90% at $9,000.</td></tr>
+          <tr><td>Trades</td><td>25</td><td>Trades in the last hour. Half at 40, about 90% at 200.</td></tr>
+          <tr><td>Balance</td><td>20</td><td>Best when 60% of trades are buys. Nothing if everyone buys or almost everyone sells.</td></tr>
+          <tr><td>Turnover</td><td>15</td><td>Volume compared with the pool. Half when it equals the pool. Above 25 times the pool it counts against the launch.</td></tr>
+          <tr><td>Age</td><td>10</td><td>Surviving. Half at 30 minutes, about 90% at two hours.</td></tr>
+        </tbody>
+      </table>
+      <p>Two things cut the total to about a third each: trades that cancel out, which is usually one bot trading with itself, and a pool with less than $100 in it. To get a rank, a launch needs at least five trades in the last hour and $100 in the pool. On a quiet day fewer than ten qualify, and the rest are listed without a number.</p>
+      <p>A new Pons pool shows about $7,500 of liquidity before anyone has bought. That is the token itself, not money. We only count what buyers have put in.</p>
+      <p>$OFFMODEL is our own token. It is pinned above the list and marked as ours. That is placement, not a score. The terminal shows its contract address once there is one. Until then, any token with that name belongs to someone else, and copies on the board score zero.</p>
+    </section>
+    <section id="agents">
+      <h2>Agent coins</h2>
+      <p><a href="agents.html">Ten agents, examined</a> looks at older coins as well. A coin gets in when a Pons contract confirms it launched the coin and the coin uses the word agent in its name, ticker or description. That is all we can check. Whether an agent really runs behind it is for you to find out.</p>
+      <p>Its score covers 24 hours instead of one, because these coins trade slower than new launches. <a href="agents.html#how">The parts of that score</a> are on the page itself.</p>
+    </section>
+    <section id="along">
+      <h2>Phone and watch</h2>
+      <dl>
+        <dt>As an app</dt><dd>On the front page, choose Install the app. He gets an icon and opens without the browser around him. It is the same site, so it updates itself and needs a connection. On an iPhone it is Share, then Add to Home Screen. On Apple devices the app keeps chats of its own, and those in Safari stay in Safari.</dd>
+        <dt>On a watch</dt><dd>Type <code><span data-origin></span></code> into the browser of your watch, for example Samsung Internet on a Galaxy Watch. A small screen gets <a href="watch.html">its own page</a>: one question, one short answer, read out loud if the watch has a voice. There he uses Haiku 5.5 and the cold temper, at most 25 words out loud and the rest behind a tap, and an answer counts like any other. Nothing of it is saved. An Apple Watch has no browser to type an address into, so we did not make this for it.</dd>
+      </dl>
+    </section>
+    <section id="anywhere">
+      <h2>In your own apps</h2>
+      <p>He also works outside this site. Add <code><span data-origin>/mcp</span></code> to an app that speaks MCP, such as Claude or Cursor, and your own model gets his numbers and, if you ask for it, his manner. It is free, needs no account here and never asks for a wallet. <a href="developers.html#mcp">How to connect</a></p>
+    </section>
+    <section id="data">
+      <h2>Where numbers come from</h2>
+      <p>Launches are read from the <a href="https://docs.ponsfamily.com/">Pons</a> factory contract on Robinhood Chain. Prices, volume and trades come from <a href="https://dexscreener.com/robinhood">DexScreener</a>. The board covers the last 24 hours when the main node answers and a shorter window when it does not; the first sentence always names the window. If a source stops answering, you keep the last good board for up to ten minutes, with its age at the top. After that you get an error, never invented numbers.</p>
+      <p>The stocks come from Pons' own public list of approved pair assets. Their prices are what the tokens trade for on Robinhood Chain, day and night, and can differ from the share price on an exchange, most of all when the pool is small.</p>
+      <p>A coin's logo is read from its own contract, so it is whatever its maker chose, and nobody checked it. A coin without one is shown without one. Company logos are found by contract address and come from the <a href="https://github.com/nvstly/icons">NVSTly</a> collection and Financial Modeling Prep. They belong to the companies.</p>
+      <p>We are not part of the companies shown, Pons, Robinhood, DexScreener or Anthropic.</p>
+    </section>
+    <section id="limits">
+      <h2>Limits</h2>
+      <p>Twenty questions every ten minutes per connection or wallet, on top of the <a href="#answers">free answers</a>. 4,000 characters per message, and he remembers the last eight messages of a chat, long written answers included. He can be wrong. Check anything that matters, and check a contract address twice.</p>
+    </section>
+  </div>
+  </div>
+</main>
+<script type="module">for (const n of document.querySelectorAll("[data-origin]")) n.textContent = location.origin + n.textContent;</script>
+<footer class="foot"></footer>
+</body>
+</html>

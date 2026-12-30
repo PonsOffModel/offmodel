@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-world="spine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Developers | OFFMODEL</title>
+<meta name="description" content="The open Pons board endpoint, its fields, and how to run OFFMODEL yourself.">
+<meta name="theme-color" content="#041318">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/page.css">
+<script type="module">import { fillFooters } from "./src/links.js"; import "./src/connect.js"; fillFooters();</script>
+<script type="module" src="src/backdrop.js"></script>
+</head>
+<body>
+<news-band></news-band>
+<header>
+  <span class="tools"><a class="mark" href="./">OFFMODEL</a></span>
+  <span class="tools" data-links><a href="./#pons">Pons<span class="wide">&nbsp;terminal</span></a><a href="launch.html">Launch</a><a href="agents.html">Agents</a><a href="nft.html">Model NFT</a><a href="market.html" aria-label="MODEL Marketplace">Market</a><a href="economy.html">Economy</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a><a href="developers.html" aria-current="page" aria-label="Developers">Dev<span class="wide">elopers</span></a></span>
+  <span class="tools"><a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a><button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button></span>
+</header>
+<main class="page">
+  <h1>For developers</h1>
+  <div class="sheet">
+  <nav class="toc" aria-label="On this page"><a href="#mcp">MCP server</a><a href="#board">The board</a><a href="#one">One token</a><a href="#ten">Agent coins</a><a href="#fields">Fields</a><a href="#logo">Logos</a><a href="#economy">Economy</a><a href="#launch">Launched here</a><a href="#xmodel">xMODEL cards</a><a href="#chat">Chat endpoint</a><a href="#run">Run it</a><a href="#stack">How it is built</a></nav>
+  <div class="text">
+    <section id="mcp">
+      <h2>MCP server</h2>
+      <p>Take him anywhere that speaks MCP. Your own model does the talking, so it costs us nothing and you nothing extra. It only reads: no key, no account, no wallet.</p>
+      <pre><code><span data-origin>/mcp</span></code></pre>
+      <dl>
+        <dt>Claude Code</dt><dd><code>claude mcp add --transport http offmodel <span data-origin>/mcp</span></code></dd>
+        <dt>Claude apps</dt><dd>Add a custom connector in the settings and paste the address.</dd>
+        <dt>Cursor</dt><dd>In <code>.cursor/mcp.json</code>: <code>{"mcpServers": {"offmodel": {"url": "<span data-origin>/mcp</span>"}}}</code></dd>
+        <dt>Anything else</dt><dd>Choose Streamable HTTP and no authentication. It speaks the 2026-07-28 protocol and the versions of 2025.</dd>
+      </dl>
+      <table>
+        <thead><tr><th>Tool</th><th>What it returns</th></tr></thead>
+        <tbody>
+          <tr><td><code>pons_board</code></td><td>Totals, then the early ten, the newest or the busiest launches</td></tr>
+          <tr><td><code>check_token</code></td><td>Any token on Robinhood Chain by ticker or address, with its score, its warnings and whether Pons launched it</td></tr>
+          <tr><td><code>agent_coins</code></td><td>The ten agent coins, with the parts of each score</td></tr>
+          <tr><td><code>stocks</code></td><td>Tokenized stocks and funds, or one of them</td></tr>
+        </tbody>
+      </table>
+      <p>The prompt <code>offmodel</code> makes your model answer in his manner. Sixty requests a minute per connection.</p>
+    </section>
+    <section id="board">
+      <h2>The board</h2>
+      <p>The terminal reads one endpoint, and so can you. No key, open to other sites, cached for about a minute. <code>at</code> tells you exactly how old it is.</p>
+      <pre><code>GET <span data-origin>/api/pons</span></code></pre>
+      <p>The early ten, in a shell:</p>
+      <pre><code>curl -s <span data-origin>/api/pons</span> \
+  | jq '.rows[] | select(.rank) | [.rank, .sym, .score, .cash]'</code></pre>
+      <p>If the chain or the price feed is down you get the last board for up to ten minutes, then 502 with <code>{"error": "…"}</code>.</p>
+      <p>Live answer, first row:</p>
+      <pre><code id="sample">Loading.</code></pre>
+    </section>
+    <section id="fields">
+      <h2>Fields</h2>
+      <table>
+        <thead><tr><th>Board</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>at</code></td><td>When it was read, in milliseconds</td></tr>
+          <tr><td><code>hours</code></td><td>Length of the window: 24, or 2 on the fallback node</td></tr>
+          <tr><td><code>launches</code>, <code>rate</code></td><td>Launches in the window, and the same split into 24 equal steps, oldest first</td></tr>
+          <tr><td><code>priced</code>, <code>missed</code></td><td>How many launches we asked prices for, and how many of those requests may have failed</td></tr>
+          <tr><td><code>traded</code>, <code>cash</code>, <code>vol1</code></td><td>Launches with at least one trade, money in their pools and their volume in the last hour, in USD</td></tr>
+          <tr><td><code>pons</code>, <code>ours</code></td><td>The PONS token and our own, in the row format below, PONS without a score. <code>ours.token</code> is null until there is a contract.</td></tr>
+          <tr><td><code>rows</code></td><td>Traded launches, best score first. On a busy day only the 100 best, the 60 newest, the 60 busiest and the 20 with the most money.</td></tr>
+          <tr><td><code>stocks</code></td><td>Tokenized stocks and funds from Pons' list, busiest first, in the row format without a score. <code>paired</code> counts the launches in the window that trade against it. Null if the source did not answer.</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Row</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>a</code>, <code>pair</code></td><td>Token and pool address</td></tr>
+          <tr><td><code>sym</code>, <code>name</code>, <code>quote</code></td><td>Ticker, name and the token it trades against. Stripped of symbols, but written by strangers: escape them.</td></tr>
+          <tr><td><code>price</code>, <code>mc</code>, <code>cash</code></td><td>Price, market cap and money in the pool, in USD</td></tr>
+          <tr><td><code>vol1</code>, <code>vol24</code></td><td>Volume over 1 and 24 hours</td></tr>
+          <tr><td><code>b1</code>, <code>s1</code>, <code>b24</code>, <code>s24</code></td><td>Buys and sells over 1 and 24 hours</td></tr>
+          <tr><td><code>ch</code></td><td>Price change in percent over 5 minutes, 1, 6 and 24 hours</td></tr>
+          <tr><td><code>born</code>, <code>ageMin</code></td><td>Launch time in milliseconds, age in minutes. Null when a pool's opening time is unknown.</td></tr>
+          <tr><td><code>score</code>, <code>parts</code>, <code>flags</code></td><td>The score, its five parts and any warnings. <code>kind</code> is <code>steady</code> when the score covers a day instead of an hour. <a href="docs.html#ranking">How it is worked out</a></td></tr>
+          <tr><td><code>rank</code></td><td>1 to 10, only on launches that qualify</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section id="one">
+      <h2>One token</h2>
+      <pre><code>GET <span data-origin>/api/pons</span>?q=&lt;ticker or address&gt;</code></pre>
+      <p>Looks on the whole chain and answers <code>{"at": …, "token": {…}}</code>, a row with three more fields: <code>pons</code> is true when a Pons contract launched it and null when we could not ask, <code>about</code> is its maker's own description, and <code>pools</code> is how many pools were added up: money, volume and trades cover every pool against ETH, USDG or an asset Pons approves. When you asked by ticker, <code>twins</code> counts the other tokens that use it. 404 means no such pool exists.</p>
+    </section>
+    <section id="ten">
+      <h2>Agent coins</h2>
+      <pre><code>GET <span data-origin>/api/agents</span></code></pre>
+      <p>The rows behind <a href="agents.html">the agents page</a>, with <code>found</code>, <code>qualified</code> and the time in <code>at</code>. Cached for about two minutes.</p>
+    </section>
+    <section id="logo">
+      <h2>Logos</h2>
+      <pre><code>GET <span data-origin>/api/logo</span>?a=&lt;token address&gt;</code></pre>
+      <p>The logo a Pons token carries in its contract, or the company logo of a tokenized stock, as a 96 pixel WebP. It answers 404 when there is none. Coin logos are chosen by strangers and nobody has checked them.</p>
+    </section>
+    <section id="economy">
+      <h2>Economy</h2>
+      <pre><code>GET <span data-origin>/api/economy</span></code></pre>
+      <p>The numbers behind <a href="economy.html">the economy page</a>. <code>split</code> is who gets what of a trade, in percent; <code>live</code> is true when it was read from the coin, and false for the standard of Pons, shown before there is one. <code>coin.taxed</code> is the part of the volume that went through the pool that pays the fee. <code>book.each</code> is what one answer has cost on average, in USD, and <code>book.since</code> the day the counting began; days before it are null. <code>split</code>, <code>supply</code>, <code>coin</code> and <code>book</code> are null when there is nothing to read or no answer came.</p>
+    </section>
+    <section id="launch">
+      <h2>Launched here</h2>
+      <pre><code>GET <span data-origin>/api/launch</span></code></pre>
+      <p>The coins launched from <a href="launch.html">the launch page</a>. <code>total</code> is how many there are, and <code>rows</code> the newest 90, newest first, with the contract address <code>a</code>, the ticker <code>sym</code>, the name, the creator's wallet <code>by</code>, the time <code>at</code> and the creator tax in percent. Price, value, volume and pool come from DexScreener and are missing until somebody has traded. <code>fee</code> is the launch fee of Pons in ETH. Names and pictures are chosen by strangers.</p>
+    </section>
+    <section id="xmodel">
+      <h2>xMODEL cards</h2>
+      <pre><code>GET <span data-origin>/api/xmodel</span></code></pre>
+      <p>The chests on <a href="nft.html">Model NFT</a> and the <a href="market.html">market</a>, read from the contract. <code>open</code> is false and <code>contract</code> null until the chests are open. <code>price</code> is the $OFFMODEL burned for <code>chests</code> chests, and <code>coming</code> an announced lower price. <code>sold</code> chests are paid for, <code>minted</code> are opened, <code>taken</code> are the Legendary cards bought directly, <code>rest</code> is how many chests can still be bought, and <code>waiting</code> is how many orders stand in line. <code>legendary</code> is the price of a Legendary bought directly, in wei, and <code>treasury</code> the wallet that gets it. <code>left</code> counts the cards that can still be won, from Common to Legendary: these are the odds. Chests that are paid for and whose number is out are already taken off, also when nobody has opened them. <code>fee</code> is what the house takes of a sale, in percent. <code>cards</code> lists every card that is out as <code>[number, holder, price in wei or "", staked since or 0]</code>. <code>burned</code> is all the $OFFMODEL that went into chests.</p>
+      <pre><code>GET <span data-origin>/api/xmodel</span>?events=1</code></pre>
+      <p>The newest 200 draws, offers and sales of about the last eleven days. <code>day</code> is what was paid in the last 24 hours, in wei. With <code>?rest=&lt;number&gt;</code> instead you get in how many seconds a card gives free answers again, in <code>next</code>.</p>
+      <pre><code>GET <span data-origin>/x/&lt;number&gt;</span>
+GET <span data-origin>/x/&lt;number&gt;.png</span></code></pre>
+      <p>A card's name and features in the usual NFT format, and its picture. Numbers run from 1 to 1000; <code>/x/0</code> describes the whole set.</p>
+    </section>
+    <section id="chat">
+      <h2>Chat endpoint</h2>
+      <p><code>/api/chat</code> pays for its answers, so it only serves this page, turns other sites away and counts every answer. When none are left it says 402 and why. To build on Claude yourself, start at <a href="https://platform.claude.com/docs">platform.claude.com/docs</a>.</p>
+    </section>
+    <section id="run">
+      <h2>Run it</h2>
+      <p>With a copy of the code and Node 20 or newer:</p>
+      <pre><code>npm install
+npm run dev      # http://localhost:4173</code></pre>
+      <p>Everything works without settings except live answers, burning, launching, Model NFT and its market, codes for phone wallets and the counts on the economy page. Settings are environment variables on the server:</p>
+      <dl>
+        <dt>ANTHROPIC_API_KEY</dt><dd>Turns on live answers. Without it he replies from the offline rules.</dd>
+        <dt>OFFMODEL_TOKEN</dt><dd>The contract address of $OFFMODEL. Without it the board says there is no contract yet.</dd>
+        <dt>SESSION_SECRET</dt><dd>At least 32 random characters. Signs the cookies that count answers and remember a wallet. Without it every restart forgets both.</dd>
+        <dt>KV_REST_API_URL, KV_REST_API_TOKEN</dt><dd>A Redis database that speaks Upstash's REST protocol. Without it free answers are counted in a cookie, no books are kept, and burning and launching stay closed.</dd>
+        <dt>BURN_AMOUNT, ANSWERS_PER_BURN</dt><dd>What a burn costs and gives. Default 50,000 tokens for 15 answers.</dd>
+        <dt>OPUS_BURN_AMOUNT</dt><dd>The single burn that opens Opus for a wallet. Default 500,000 tokens.</dd>
+        <dt>WALLETCONNECT_PROJECT_ID</dt><dd>A free project id from <a href="https://dashboard.reown.com">Reown</a>. Turns on the code and the app link for Robinhood Wallet and other phone wallets. It is public by design.</dd>
+        <dt>XMODEL_ADDRESS</dt><dd>The xMODEL contract. Together with OFFMODEL_TOKEN it opens the chests, the market and staking. Without it they are a preview.</dd>
+        <dt>DRAND_URLS</dt><dd>Where the public random numbers are read, separated by commas. Default: the relays of drand itself.</dd>
+        <dt>FREE_ANSWERS_PER_DAY</dt><dd>Free answers a day for the whole site. Default 1,000.</dd>
+        <dt>ROBINHOOD_RPC</dt><dd>Your own Robinhood Chain node, tried before the public ones.</dd>
+        <dt>ROBINHOOD_RPC_STEP</dt><dd>The most blocks that node allows in one log query. Default 1,000,000.</dd>
+      </dl>
+    </section>
+    <section id="stack">
+      <h2>How it is built</h2>
+      <p>Plain JavaScript modules and WebGL 2, with no framework and no build step. The page is one elastic sheet of 240 by 150 points, drawn at a third of the screen's resolution (half on a phone) and dithered. The head, the cracks and the headline all live on that sheet. Behind the other pages a single shader draws the world, at a third of the resolution as well. Thirteen small server functions talk to Claude, to the chain, to the places logos live, to wallets and to MCP clients. The one library in the browser is WalletConnect, loaded only when somebody asks for a phone wallet; <a href="src/walletconnect-license.txt">its licences</a>. Burns are read from the transaction itself, never taken from what a browser says.</p>
+    </section>
+  </div>
+  <script type="module">
+    for (const n of document.querySelectorAll("[data-origin]")) n.textContent = location.origin + n.textContent;
+    const box = document.querySelector("#sample");
+    try {
+      const r = await fetch("/api/pons");
+      if (!r.ok) throw new Error();
+      const { rows, ...rest } = await r.json();
+      box.textContent = JSON.stringify({ at: rest.at, hours: rest.hours, launches: rest.launches, traded: rest.traded, rows: rows.slice(0, 1) }, null, 2);
+    } catch { box.textContent = "The board is not answering right now."; }
+  </script>
+  </div>
+</main>
+<footer class="foot"></footer>
+</body>
+</html>

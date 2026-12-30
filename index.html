@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OFFMODEL</title>
+<meta name="description" content="Your portable LLM, on a computer, a phone or a watch. Type or talk: OFFMODEL eats the letters, breaks through the page and answers out loud.">
+<meta name="theme-color" content="#081436">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="under" aria-hidden="true"></canvas>
+
+<news-band></news-band>
+<header>
+  <span class="tools">
+    <button id="home" type="button" class="mark" data-shove>OFFMODEL</button>
+    <button id="menuBtn" type="button" data-shove aria-haspopup="dialog">Chats</button>
+  </span>
+  <span class="tools">
+    <button id="portal" type="button" data-shove aria-expanded="false" aria-controls="world">Pons terminal</button>
+    <a class="wide" href="launch.html">Launch</a>
+    <a class="wide" href="agents.html">Agents</a>
+    <a class="wide" href="nft.html">Model NFT</a>
+    <a class="wide" href="market.html">Market</a>
+    <a class="wide" href="economy.html">Economy</a>
+    <a class="wide" href="dashboard.html">Dashboard</a>
+    <a class="wide" href="docs.html">Docs</a>
+    <a class="wide" href="developers.html">Developers</a>
+    <button id="fresh" type="button" data-shove hidden>New</button>
+    <button id="logBtn" type="button" data-shove hidden aria-haspopup="dialog">Log</button>
+    <button id="sound" class="wide extra" type="button" data-shove aria-pressed="true">Sound on</button>
+    <a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a>
+    <button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button>
+  </span>
+</header>
+
+<main>
+  <h1 id="title"><span>Your portable LLM</span> <span>behind any glass</span></h1>
+
+  <div id="reply" hidden><div class="words" aria-hidden="true"></div><button id="more" type="button" hidden>Read the full answer</button><a id="refill" href="dashboard.html" hidden>Open the dashboard</a></div>
+
+  <form id="dock" autocomplete="off">
+    <ul id="tray" aria-label="Attached files" hidden></ul>
+    <p id="tip" role="status" hidden></p>
+    <label class="sr" for="q">Your question</label>
+    <div class="line">
+      <textarea id="q" rows="1" maxlength="4000" enterkeyhint="send" placeholder="Type or talk to him."></textarea>
+      <button id="mic" type="button" aria-label="Talk instead of typing" title="Talk instead of typing" aria-pressed="false"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M5 0h4v9H5zM2 6h2v4H2zM10 6h2v4h-2zM3 10h2v2H3zM9 10h2v2H9zM5 11h4v2H5zM6 13h2v1H6zM4 14h6v2H4z"/></svg><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    </div>
+    <div class="controls">
+      <button id="add" type="button" aria-label="Add a picture, PDF or text file" title="Add a picture, PDF or text file">+</button>
+      <input id="file" type="file" multiple hidden accept="image/*,application/pdf,text/*,.md,.csv,.json,.js,.ts,.jsx,.tsx,.py,.go,.rs,.java,.sql,.sh,.yml,.yaml,.log,.diff,.sol">
+      <select id="model" aria-label="Model">
+        <option value="sonnet">Sonnet 5.6</option>
+        <option value="haiku">Haiku 5.5</option>
+        <option value="opus">Opus 5.6, locked</option>
+      </select>
+      <select id="keep" aria-label="What happens to this chat">
+        <option value="saved">Saved</option>
+        <option value="temporary">Temporary</option>
+        <option value="private">Private</option>
+      </select>
+      <label class="dial" for="act" title="His temper. Drag to change it.">
+        <svg viewBox="0 0 120 40" aria-hidden="true"><path class="rail"/><path class="run"/><rect class="knob" width="10" height="10"/></svg>
+        <input id="act" type="range" min="0" max="100" value="50" aria-label="His temper">
+      </label>
+      <output id="actName" for="act">Lucid</output>
+      <a id="left" href="dashboard.html" hidden></a>
+      <button id="ask" type="submit">Ask</button>
+    </div>
+  </form>
+
+  <div id="chips">
+    <div class="row">
+      <button type="button" lang="en">Which Pons launches have real money in them?</button>
+      <button type="button" lang="zh-CN">什么是第四维？</button>
+      <button type="button" lang="en">Argue with me about free will</button>
+    </div>
+    <p class="carry"><button type="button" data-carry="app"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h6v1h1v10H9v1H3v-1H2V1h1zM4 2v6h4V2zM5 9h2v1H5z"/></svg><span>Install the app</span></button><button type="button" data-carry="watch"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h4v2h1v1h1v2h1v2h-1v2H9v1H8v2H4v-2H3V9H2V3h1V2h1zM4 4v4h4V4zM5 5h1v1h1v1H5z"/></svg><span>On your watch</span></button><a href="https://github.com/PonsOffModel" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2l2 2h2l2-2h2v4l1 1v4l-2 2h-2v3H6v-1H3v-1L2 12h2l1 1h1v-1H4l-2-2V6l1-1z"/></svg><span>GitHub</span></a></p>
+  </div>
+  <footer class="foot"></footer>
+</main>
+
+<section id="world" aria-label="Pons terminal" hidden>
+  <div class="deck">
+    <div class="scroll" tabindex="-1">
+      <div class="bar">
+        <h2>Pons, right now</h2>
+        <button id="back" type="button">Back to the glass</button>
+      </div>
+      <p id="sum">Reading the chain.</p>
+      <p id="when"></p>
+      <div class="pair">
+        <div class="pane list">
+          <div class="tabs" role="group" aria-label="Which launches">
+            <button type="button" data-view="top" aria-pressed="true">Early ten</button>
+            <button type="button" data-view="new" aria-pressed="false">Newest</button>
+            <button type="button" data-view="vol" aria-pressed="false">Busiest</button>
+            <button type="button" data-view="stock" aria-pressed="false">Stocks</button>
+            <input id="find" type="search" placeholder="Find a ticker" aria-label="Find a ticker, name or address">
+          </div>
+          <div class="wrap"><table>
+            <thead><tr id="heads"></tr></thead>
+            <tbody id="ours"></tbody>
+            <tbody id="rows"></tbody>
+          </table></div>
+          <p id="none" hidden></p>
+        </div>
+        <div class="pane" id="one"></div>
+      </div>
+      <div class="pair even">
+        <figure class="pane"><figcaption id="rateCap">Launches over time</figcaption><div id="rate"></div></figure>
+        <figure class="pane"><figcaption id="mapCap">Age against money in the pool</figcaption><div id="map"></div></figure>
+      </div>
+      <p class="fine">The early ten is arithmetic on the last hour, not a forecast, and not advice. Most launches go to zero. Launches are read from the Pons contracts on Robinhood Chain, prices and trades from DexScreener. A coin's logo is whatever its maker put in the contract. <a href="docs.html#ranking">How the score works</a>. Older coins that call themselves agents are on <a href="agents.html">their own page</a>.</p>
+      <footer class="foot"></footer>
+    </div>
+    <form id="console" autocomplete="off">
+      <div id="out" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <div class="prompt"><label for="cmd">offmodel</label><input id="cmd" maxlength="1000" enterkeyhint="send" autocapitalize="off" spellcheck="false" placeholder="Ask about Pons, or type help"><button type="submit">Run</button></div>
+    </form>
+  </div>
+  <div id="hint" hidden></div>
+</section>
+
+<p id="live" class="sr" aria-live="polite"></p>
+
+<dialog id="menu" aria-label="Your chats">
+  <div class="top"><button id="menuNew" type="button">New chat</button><button type="button" data-close>Close</button></div>
+  <ol id="chats"></ol>
+  <p id="noChats">Nothing here yet. Saved chats stay in this browser and nowhere else.</p>
+  <button id="wipe" type="button" hidden>Delete all chats</button>
+  <nav>
+    <button type="button" data-carry="app">Take him with you</button>
+    <a href="launch.html">Launch a coin</a>
+    <a href="agents.html">Agents</a>
+    <a href="nft.html">Model NFT</a>
+    <a href="market.html">MODEL Marketplace</a>
+    <a href="economy.html">Economy</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="docs.html">Docs</a>
+    <a href="developers.html">Developers</a>
+    <button id="reboot" type="button">Restart</button>
+    <button id="menuSound" type="button">Sound on</button>
+  </nav>
+</dialog>
+
+<dialog id="carry" aria-label="Take him with you">
+  <div class="top"><span></span><button type="button" data-close>Close</button></div>
+  <h2>Take him with you</h2>
+  <section id="carryApp">
+    <h3 tabindex="-1">Install the app</h3>
+    <p>He gets his own icon and opens without the browser around him. It is this same site, so there is nothing to update, and he needs a connection.</p>
+    <button id="install" class="main" type="button" hidden>Install OFFMODEL</button>
+    <p id="how"></p>
+  </section>
+  <section id="carryWatch">
+    <h3 tabindex="-1">On your watch</h3>
+    <p>Type <b>offmodel.si</b> into the browser on your watch, for example Samsung Internet on a Galaxy Watch. You get a page made for the wrist, and you can dictate with the watch's own keyboard. An Apple Watch has no browser to type that into, so he was not made for it.</p>
+    <p><a href="watch.html">See the watch page</a></p>
+  </section>
+  <section>
+    <h3>Talk instead of typing</h3>
+    <p>Tap the microphone, speak, check the words, press Ask. Your browser turns the sound into text, and most browsers send it to their maker for that. We only get the text, once you send it.</p>
+  </section>
+</dialog>
+
+<dialog id="log" aria-label="This chat in full">
+  <div class="top"><button id="copyLog" type="button">Copy all</button><button type="button" data-close>Close</button></div>
+  <ol></ol>
+</dialog>
+
+<canvas id="over" aria-hidden="true"></canvas>
+<div id="boot" aria-hidden="true"><i class="half"></i><i class="half"></i><i class="seam"></i><pre></pre><p>Press a key or tap to skip</p></div>
+<noscript>OFFMODEL needs JavaScript to answer.</noscript>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-world="pad">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Launch a coin | OFFMODEL</title>
+<meta name="description" content="Launch a coin on Pons from your own wallet, and watch every coin that was launched here.">
+<meta name="theme-color" content="#100b33">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/page.css">
+<script type="module" src="src/launch.js"></script>
+<script type="module" src="src/backdrop.js"></script>
+</head>
+<body>
+<news-band></news-band>
+<header>
+  <span class="tools"><a class="mark" href="./">OFFMODEL</a></span>
+  <span class="tools" data-links><a href="./#pons">Pons<span class="wide">&nbsp;terminal</span></a><a href="launch.html" aria-current="page">Launch</a><a href="agents.html">Agents</a><a href="nft.html">Model NFT</a><a href="market.html" aria-label="MODEL Marketplace">Market</a><a href="economy.html">Economy</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a><a href="developers.html" aria-label="Developers">Dev<span class="wide">elopers</span></a></span>
+  <span class="tools"><a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a><button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button></span>
+</header>
+<main class="page pad">
+  <h1>Put a coin in the sky</h1>
+  <div class="sheet line">
+  <p class="lead">Name it, give it a face, sign once. It goes live on Pons from your own wallet, and the creator's share of every trade is yours.</p>
+  <nav class="jump" aria-label="On this page"><a href="#new">New coin</a><a href="#board">Launched here</a><a href="#rules">Before you sign</a></nav>
+  <section id="set" hidden>
+    <h2 id="setHead">Your list</h2>
+    <p id="setNote" class="soft" role="status"></p>
+    <ul id="tiles"></ul>
+  </section>
+  <section id="new" aria-labelledby="newHead">
+    <h2 id="newHead">New coin</h2>
+    <div id="news" role="status"></div>
+    <p id="said" class="sr" role="status"></p>
+    <div class="desk">
+      <form id="form" novalidate>
+        <div class="face">
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" class="sr">
+          <label for="file" id="drop"><canvas id="shot" width="512" height="512" aria-hidden="true"></canvas><span id="dropText">Choose a picture</span></label>
+        </div>
+        <label class="field">Name<input name="name" maxlength="32" autocomplete="off" spellcheck="false"></label>
+        <label class="field">Ticker<input name="symbol" maxlength="11" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        <label class="field">What is it?<textarea name="about" rows="3" maxlength="280"></textarea></label>
+        <details id="extra"><summary>Links, first buy, creator tax</summary>
+          <label class="field">Website<input name="site" inputmode="url" autocomplete="off" placeholder="https://"></label>
+          <label class="field">X<input name="x" inputmode="url" autocomplete="off" placeholder="https://x.com/"></label>
+          <label class="field">Telegram<input name="telegram" inputmode="url" autocomplete="off" placeholder="https://t.me/"></label>
+          <label class="field">Buy some yourself, in ETH<input name="buy" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+          <p class="fine">Bought in the same transaction, before anybody else can, and without fees.</p>
+          <label class="field">Creator tax<select name="tax"><option value="0">None</option><option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="5">5%</option><option value="10">10%</option></select></label>
+          <p class="fine">Taken from every trade on top of the 1% fee, and paid to you. It can never be changed. Buyers see it, and many avoid coins that have one.</p>
+        </details>
+        <button type="submit" class="sr" tabindex="-1" aria-hidden="true">Check the coin</button>
+      </form>
+      <div id="ticket"></div>
+    </div>
+  </section>
+  <section id="mine" hidden>
+    <h2>Your coins</h2>
+    <div id="fees"></div>
+    <div class="wrap" id="mineTable"></div>
+  </section>
+  <section id="board">
+    <h2>Launched here</h2>
+    <p id="state" class="soft" role="status">Reading the list.</p>
+    <dl class="sum2" id="sums" hidden></dl>
+    <div class="wrap" id="all"></div>
+  </section>
+  <section id="rules">
+    <h2>Before you sign</h2>
+    <div class="two">
+      <div><h3>What you pay and get</h3><ul>
+        <li>Your wallet pays Pons' launch fee<span id="ruleFee"></span> and the network fee. This site takes nothing.</li>
+        <li>Every trade pays 1%. You get 0.70% of the trade, Pons keeps 0.30%. A creator tax is all yours.</li>
+        <li>Fees pile up at Pons, are credited on its own schedule, and wait there until you claim them.</li>
+        <li>The whole supply, 1,000,000,000, goes into the coin's own pool, and that pool is locked. You hold none unless you buy.</li>
+      </ul></div>
+      <div><h3>What can go wrong</h3><ul>
+        <li id="odds">Most new coins are hardly traded, and most fall to almost nothing.</li>
+        <li>It is final. Name, ticker, text and the picture's address cannot be edited or deleted, by you, by us or by Pons.</li>
+        <li>Nobody has published an audit of Pons' contracts, and its owners can redirect a coin's creator fees one hour after launch.</li>
+        <li>The contract holds only the address of the picture. The picture itself is a file on this site. It lasts as long as this site does, and we can take it down.</li>
+        <li>You are the one who launches it. Use only pictures and names you may use, and promise buyers nothing.</li>
+      </ul></div>
+    </div>
+  </section>
+  </div>
+</main>
+<footer class="foot"></footer>
+<div id="hint" hidden></div>
+</body>
+</html>

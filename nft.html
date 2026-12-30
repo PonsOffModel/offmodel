@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-world="hoard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model NFT | OFFMODEL</title>
+<meta name="description" content="Burn $OFFMODEL, open five chests, draw one of a thousand xMODEL cards. The odds are written on the lid.">
+<meta name="theme-color" content="#1a1140">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/page.css">
+<link rel="stylesheet" href="src/card.css">
+<link rel="stylesheet" href="src/xmodel.css">
+<link rel="stylesheet" href="src/welcome.css">
+<script type="module" src="src/nft.js"></script>
+<script type="module" src="src/backdrop.js"></script>
+</head>
+<body>
+<news-band></news-band>
+<header>
+  <span class="tools"><a class="mark" href="./">OFFMODEL</a></span>
+  <span class="tools" data-links><a href="./#pons">Pons<span class="wide">&nbsp;terminal</span></a><a href="launch.html">Launch</a><a href="agents.html">Agents</a><a href="nft.html" aria-current="page">Model NFT</a><a href="market.html" aria-label="MODEL Marketplace">Market</a><a href="economy.html">Economy</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a><a href="developers.html" aria-label="Developers">Dev<span class="wide">elopers</span></a></span>
+  <span class="tools"><a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a><button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button></span>
+</header>
+<main class="page line vault">
+  <h1>He keeps a thousand faces in here</h1>
+  <div class="sheet line">
+  <p class="lead">Burn <b data-price>100,000</b> $OFFMODEL and open five chests. Each one holds one of a thousand xMODEL cards, and every card is an NFT.</p>
+  <section id="stage" aria-label="The chest">
+    <canvas id="chest" aria-hidden="true"></canvas>
+    <div id="flash" aria-hidden="true"></div>
+    <p id="shout" aria-live="assertive"></p>
+    <div id="slot"></div>
+    <button type="button" id="hit" aria-label="Open the chest"></button>
+    <p id="mode"></p>
+    <button type="button" id="mute" aria-pressed="true">Sound on</button>
+    <ol id="pips" aria-hidden="true"></ol>
+  </section>
+  <div id="bench"></div>
+  <p id="say" role="status" hidden></p>
+  <section id="hand" hidden aria-live="polite"></section>
+  <section id="odds">
+    <h2>What is in the chests</h2>
+    <p class="soft" id="oddsNote"></p>
+    <div id="ladder"></div>
+  </section>
+  <section id="use">
+    <h2>What a card is good for</h2>
+    <div class="two">
+      <div><h3>Stake it and ask for free</h3><p>A staked card gives five free answers once every seven days, the first five right away. Collect them on the market, under Yours: weeks you skip do not add up. The seven days belong to the card, so one that gave answers yesterday gives none to its buyer today. It never leaves your wallet, and you can unstake it at any time.</p></div>
+      <div><h3>Sell it</h3><p>Every card can be sold for ETH on the <a href="market.html">MODEL Marketplace</a>. The seller is paid in the same transaction.</p></div>
+    </div>
+    <p class="soon" id="soon"><b>Upcoming</b> A listing of all 1,000 cards outside this site, planned for January 2027. It is not confirmed yet, so do not buy a chest because of it.</p>
+  </section>
+  <section id="rules">
+    <h2>Before you burn</h2>
+    <div class="two">
+      <div><h3>How a chest decides</h3><ul>
+        <li>About ten seconds after you pay, a public random number is drawn by <a href="https://www.drand.love/" target="_blank" rel="noopener">drand</a>, which many independent organisations run together. It did not exist when you paid.</li>
+        <li>The contract checks the signature on that number. Neither you nor we can choose it, guess it or ask for another.</li>
+        <li>Every card that is still inside is equally likely. A card that has left does not come back, so the odds above change with every chest.</li>
+        <li>The ten Legendary cards can also be bought in the <a href="market.html">market</a>, from 2 ETH, while nobody owns them. One that is bought there is no longer in the chests. The contract opens every chest that is paid for before it sells one, so nobody can take a card out of your draw.</li>
+        <li>Chests open in the order they were paid for. They never expire.</li>
+      </ul></div>
+      <div><h3>What can go wrong</h3><ul>
+        <li>It is a game of chance. More than half of all cards are Common, and most chests hold one of those.</li>
+        <li>Burned coins are gone for good. There are no refunds, by us or by anyone.</li>
+        <li>A card may be worth less than what you burned, or nothing. Nobody promises a buyer.</li>
+        <li>In some countries a paid draw like this is not allowed, or only for adults. You have to know whether it is where you are.</li>
+        <li>No outside firm has audited the contract.</li>
+      </ul></div>
+    </div>
+  </section>
+  </div>
+</main>
+<footer class="foot"></footer>
+<div id="hint" hidden></div>
+</body>
+</html>

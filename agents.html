@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-world="legion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ten agent coins | OFFMODEL</title>
+<meta name="description" content="The ten best scored agent coins launched through Pons, with the numbers, the warnings and the reasons behind every score.">
+<meta name="theme-color" content="#081436">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/page.css">
+<script type="module" src="src/agents.js"></script>
+<script type="module" src="src/backdrop.js"></script>
+</head>
+<body>
+<news-band></news-band>
+<header>
+  <span class="tools"><a class="mark" href="./">OFFMODEL</a></span>
+  <span class="tools" data-links><a href="./#pons">Pons<span class="wide">&nbsp;terminal</span></a><a href="launch.html">Launch</a><a href="agents.html" aria-current="page">Agents</a><a href="nft.html">Model NFT</a><a href="market.html" aria-label="MODEL Marketplace">Market</a><a href="economy.html">Economy</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a><a href="developers.html" aria-label="Developers">Dev<span class="wide">elopers</span></a></span>
+  <span class="tools"><a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a><button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button></span>
+</header>
+<main class="page">
+  <h1>Ten agents, examined</h1>
+  <div class="sheet line">
+  <p class="lead" id="lead">Asking the Pons contracts which coins are theirs. This can take ten seconds.</p>
+  <p class="fine">The score is arithmetic on the last 24 hours. It is not a forecast, and it is not advice to buy or sell. A coin gets in by calling itself an agent. Nobody has checked that a working agent stands behind it.</p>
+  <figure id="curve" hidden><figcaption>Where each score lands on his curve</figcaption><div></div></figure>
+  <p id="own" hidden></p>
+  <ol id="ten"></ol>
+  <section class="text" id="how">
+    <h2>How the score works</h2>
+    <table>
+      <thead><tr><th>Part</th><th>Points</th><th>What earns them</th></tr></thead>
+      <tbody>
+        <tr><td>Money</td><td>30</td><td>Real money in its pools: the ETH, dollars or stock side, never the coin itself. Half the points at $5,000, about 90% at $30,000.</td></tr>
+        <tr><td>Trades</td><td>25</td><td>Trades in 24 hours. Half at 40, about 90% at 240.</td></tr>
+        <tr><td>Balance</td><td>15</td><td>Best when 55% of trades are buys. Nothing below five trades.</td></tr>
+        <tr><td>Backing</td><td>15</td><td>How much of the market cap the pools could pay out. Half at 5%, about 90% at 20%.</td></tr>
+        <tr><td>Age</td><td>15</td><td>Still being traded. Half at two weeks, about 90% at two months.</td></tr>
+      </tbody>
+    </table>
+    <p>To get in, a coin must have been launched by one of Pons' factory contracts, which we ask directly. It must use the word agent in its name, ticker or on-chain description, hold at least $500 and have traded twice in 24 hours. If fewer than ten qualify, fewer are shown.</p>
+    <p>We find candidates by searching the DexScreener price feed and reading the newest launches. That is not a full census, so a coin nobody trades or searches for can be missing. Price moves earn no points. Neither do a team, a roadmap or a product, because we cannot check them.</p>
+  </section>
+  </div>
+</main>
+<footer class="foot"></footer>
+<div id="hint" hidden></div>
+</body>
+</html>

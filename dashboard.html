@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-world="body">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard | OFFMODEL</title>
+<meta name="description" content="The answers you have left, your wallet, and what burning $OFFMODEL gives you.">
+<meta name="theme-color" content="#081436">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/page.css">
+<script type="module" src="src/dashboard.js"></script>
+<script type="module" src="src/backdrop.js"></script>
+</head>
+<body>
+<news-band></news-band>
+<header>
+  <span class="tools"><a class="mark" href="./">OFFMODEL</a></span>
+  <span class="tools" data-links><a href="./#pons">Pons<span class="wide">&nbsp;terminal</span></a><a href="launch.html">Launch</a><a href="agents.html">Agents</a><a href="nft.html">Model NFT</a><a href="market.html" aria-label="MODEL Marketplace">Market</a><a href="economy.html">Economy</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="docs.html">Docs</a><a href="developers.html" aria-label="Developers">Dev<span class="wide">elopers</span></a></span>
+  <span class="tools"><a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a><button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button></span>
+</header>
+<main class="page">
+  <h1>What is left on your plate</h1>
+  <div class="sheet line">
+  <div id="plate" role="img" aria-label="Counting your answers"></div>
+  <p class="lead" id="lead">Counting your answers.</p>
+  <div class="desk">
+    <section id="purse" aria-labelledby="purseHead">
+      <h2 id="purseHead">Connect a wallet</h2>
+      <div id="wallet"></div>
+    </section>
+    <section id="fire" aria-labelledby="fireHead">
+      <h2 id="fireHead">Burn for more</h2>
+      <div id="burn"></div>
+    </section>
+  </div>
+  <p id="say" role="status" aria-live="polite" hidden></p>
+  <section id="coins" hidden>
+    <h2>Pons coins in this wallet</h2>
+    <p class="fine">Value is the price times your amount. A coin with little money in its pools pays out less than that when you sell. Only coins this site lists are looked up.</p>
+    <div class="wrap"><table><thead><tr><th>Coin</th><th>Amount</th><th>Value</th><th>Money in its pools</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section id="past" hidden>
+    <h2>Your record</h2>
+    <div class="desk">
+      <figure id="days"><figcaption>Answers with this wallet, last 14 days</figcaption><div></div></figure>
+      <div id="burns"></div>
+    </div>
+  </section>
+  </div>
+</main>
+<footer class="foot"></footer>
+<div id="hint" hidden></div>
+</body>
+</html>

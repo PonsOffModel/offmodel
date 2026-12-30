@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-world="pad">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Put xMODEL on the chain | OFFMODEL</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="For the owner: put the xMODEL contract on Robinhood Chain.">
+<meta name="theme-color" content="#120d3d">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/page.css">
+<script type="module" src="src/deploy.js"></script>
+<script type="module" src="src/backdrop.js"></script>
+</head>
+<body>
+<header>
+  <span class="tools"><a class="mark" href="./">OFFMODEL</a></span>
+  <span class="tools" data-links><a href="./#pons">Pons<span class="wide">&nbsp;terminal</span></a><a href="launch.html">Launch</a><a href="agents.html">Agents</a><a href="nft.html">Model NFT</a><a href="market.html" aria-label="MODEL Marketplace">Market</a><a href="economy.html">Economy</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a><a href="developers.html" aria-label="Developers">Dev<span class="wide">elopers</span></a></span>
+  <span class="tools"><a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a><button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button></span>
+</header>
+<main class="page line pad">
+  <h1>Put xMODEL on the chain</h1>
+  <div class="sheet line">
+  <p class="lead">For the owner of OFFMODEL. Your wallet signs, and nothing on this page can sign for you.</p>
+  <p id="say" role="status" hidden></p>
+  <section id="done" hidden></section>
+  <form id="form" autocomplete="off" novalidate>
+    <label class="field">Contract address of $OFFMODEL<input name="token" required spellcheck="false" placeholder="0x…"></label>
+    <label class="field">Price of five chests, in $OFFMODEL<input name="price" required inputmode="numeric" value="100000"></label>
+    <p class="fine">You can lower it later, with a day's notice and never under a tenth of this. You can never raise it.</p>
+    <label class="field">Owner<input name="owner" required spellcheck="false" placeholder="0x…"></label>
+    <p class="fine">May lower the price of the chests, set the price of a Legendary, and move the picture files until they are locked. Nothing else.</p>
+    <label class="field">Price of a Legendary bought directly, in ETH<input name="legendary" required inputmode="decimal" value="2"></label>
+    <p class="fine">You can ask more later and come back down, but never go under this. No other card can be bought directly.</p>
+    <label class="field">Treasury<input name="treasury" required spellcheck="false" value="0x532d907FD00227359110Ad092B0a3544334CC180"></label>
+    <p class="fine">Gets the ETH for every Legendary, and the market fee. It can never be changed, so make sure that you hold the keys of this wallet: send it a little ETH and send it back.</p>
+    <label class="field">Market fee in percent, 0 to 5<input name="fee" inputmode="decimal" value="0"></label>
+    <p class="fine">Taken from every sale between holders. It cannot be changed afterwards.</p>
+    <label class="field">Address of the picture files<input name="base" required spellcheck="false" value="https://offmodel.si/x/"></label>
+    <p class="fine">Fingerprint of the thousand pictures, written into the contract: <code id="art"></code></p>
+    <div class="go"><button type="submit" class="main" id="go">Connect wallet</button></div>
+  </form>
+  </div>
+</main>
+<footer class="foot"></footer>
+<div id="hint" hidden></div>
+</body>
+</html>

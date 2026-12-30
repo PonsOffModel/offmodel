@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFMODEL on your watch</title>
+<meta name="description" content="OFFMODEL for the wrist: one question, one short answer, read out loud.">
+<meta name="theme-color" content="#04081c">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="stylesheet" href="src/watch.css">
+<script type="module" src="src/watch.js"></script>
+</head>
+<body>
+<div class="case">
+  <main id="glass">
+    <img id="face" src="src/face.png" width="52" height="64" alt="OFFMODEL">
+    <p id="said" role="status">Ask away.</p>
+    <button id="more" class="plain" type="button" hidden>Read the rest</button>
+    <p id="tongues" hidden></p>
+    <form autocomplete="off">
+      <input id="q" maxlength="500" enterkeyhint="send" aria-label="Your question" placeholder="Tap to ask">
+      <button id="mic" type="button" aria-label="Talk" aria-pressed="false" hidden><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M5 0h4v9H5zM2 6h2v4H2zM10 6h2v4h-2zM3 10h2v2H3zM9 10h2v2H9zM5 11h4v2H5zM6 13h2v1H6zM4 14h6v2H4z"/></svg></button>
+      <button id="go" type="submit">Ask</button>
+    </form>
+    <p id="left"></p>
+    <button id="sound" class="plain" type="button">Sound on</button>
+    <a id="full" class="plain" href="./?full">Full site</a>
+  </main>
+</div>
+<aside>
+  <h1>He fits on a wrist</h1>
+  <p>This is the page a small screen gets, and it works here too. On your watch, type <b>offmodel.si</b> into the browser, for example Samsung Internet on a Galaxy Watch. One question, one short answer, read out loud if the watch has a voice.</p>
+  <p>An answer counts like any other. Nothing you say here is saved.</p>
+  <p><a href="./">Back to the big glass</a></p>
+</aside>
+<noscript>OFFMODEL needs JavaScript to answer.</noscript>
+</body>
+</html>

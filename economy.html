@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-world="furnace">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Economy | OFFMODEL</title>
+<meta name="description" content="Where the money for the answers comes from, what a burn of $OFFMODEL buys, and how much has burned so far.">
+<meta name="theme-color" content="#17070f">
+<script src="src/turn.js"></script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="src/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="src/icon-180.png">
+<link rel="preload" href="src/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/chakra-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/page.css">
+<script type="module" src="src/economy.js"></script>
+<script type="module" src="src/backdrop.js"></script>
+</head>
+<body>
+<news-band></news-band>
+<header>
+  <span class="tools"><a class="mark" href="./">OFFMODEL</a></span>
+  <span class="tools" data-links><a href="./#pons">Pons<span class="wide">&nbsp;terminal</span></a><a href="launch.html">Launch</a><a href="agents.html">Agents</a><a href="nft.html">Model NFT</a><a href="market.html" aria-label="MODEL Marketplace">Market</a><a href="economy.html" aria-current="page">Economy</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a><a href="developers.html" aria-label="Developers">Dev<span class="wide">elopers</span></a></span>
+  <span class="tools"><a class="coin1" href="economy.html" data-coin><span>$OFFMODEL</span></a><button type="button" data-plug>Connect<span class="more">&nbsp;wallet</span></button></span>
+</header>
+<main class="page eco">
+  <h1>What feeds him</h1>
+  <div class="sheet line">
+  <p class="lead" id="lead">Every answer costs real money. $OFFMODEL is how he earns it, and burning it is how you pay.</p>
+  <p id="state" class="soft" role="status">Reading the books.</p>
+  <ol class="loop">
+    <li><p><strong>Somebody trades $OFFMODEL.</strong> Pons takes <span data-fee>1%</span> of every trade.</p></li>
+    <li><p><strong><span data-ours>0.70%</span> comes to us.</strong> Pons keeps <span data-pons>0.30%</span>. Trades<span id="fromMarket"></span> and Legendary cards bought directly for ETH are all that pays us: burning does not.</p></li>
+    <li><p><strong>Claude sends the bill.</strong> <span id="each">An answer costs from a fraction of a cent to a few cents, depending on the model and the length, and up to about 40 cents with a long document.</span></p></li>
+    <li><p><strong>You get answers.</strong> The first <span data-free>five</span> are free. More are bought by burning coins.</p></li>
+    <li><p><strong>Burned coins never come back.</strong> A launch on Pons makes 1,000,000,000, and nobody can make more, so each burn leaves fewer.</p></li>
+  </ol>
+  <section id="now" hidden>
+    <h2>Right now</h2>
+    <div class="bars" id="bars"></div>
+    <dl class="sum2" id="sums"></dl>
+    <figure id="days"><figcaption>Answers given, last 14 days</figcaption><div></div></figure>
+  </section>
+  <section id="prices" hidden>
+    <h2>What things cost</h2>
+    <div class="text"><table class="price">
+      <thead><tr><th>You get</th><th>It takes</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table></div>
+    <p class="soft">Sonnet 5.6 and Haiku 5.5 are open to everyone. Bought answers have no end date, and Opus stays open for the wallet that paid for it, both for as long as this site runs. An Opus answer uses up one answer like any other. <a href="dashboard.html">Burn on the dashboard</a></p>
+  </section>
+  <section id="calc" class="calc" hidden>
+    <h2>Does it pay for itself?</h2>
+    <p>Move the slider to a day's trading. This is a calculator, not a forecast.</p>
+    <label for="vol">Traded in a day</label>
+    <input id="vol" type="range" min="0" max="100" value="50">
+    <output id="sumOut" for="vol"></output>
+  </section>
+  <section id="last" hidden>
+    <h2>Last burns for answers</h2>
+    <div id="burnt"></div>
+  </section>
+  <section id="truth">
+    <h2>What we can do, and what nobody can</h2>
+    <div class="two">
+      <div><h3>We can</h3><ul>
+        <li>Change how many answers a burn buys, or what Opus takes. Answers you already have stay yours.</li>
+        <li>Change or end the free answers, also those for staked cards.</li>
+        <li>Lower the price of the chests, a day ahead. Nobody can raise it.</li>
+        <li>Change the price of a Legendary bought directly. It never goes under the first one, 2 ETH.</li>
+        <li>Spend the trading fees and the ETH from Legendary cards. The fees go to the wallet that launches the coin, the ETH to our treasury wallet. They are meant for Claude's bill, but no contract forces that.</li>
+        <li>Switch the site off. Answers and Opus live on our server, so they would go with it.</li>
+      </ul></div>
+      <div><h3>Nobody can</h3><ul>
+        <li>Make more $OFFMODEL.</li>
+        <li>Bring burned coins back, us included.</li>
+        <li>Make more than 1,000 xMODEL cards, or choose what a chest holds.</li>
+        <li>Move coins out of your wallet from here. Your wallet asks you every time.</li>
+        <li>Promise you a price. A smaller supply does not create buyers, and most coins on Pons go to zero.</li>
+      </ul></div>
+    </div>
+  </section>
+  </div>
+</main>
+<footer class="foot"></footer>
+<div id="hint" hidden></div>
+</body>
+</html>
