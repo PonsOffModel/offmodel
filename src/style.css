@@ -359,7 +359,7 @@ header{view-transition-name:head}
   /* the face stands for the name, the glowing button says it */
   header .mark{font-size:0;gap:0;margin-left:-6px}
   header .mark::before{width:26px;height:32px;margin:0}
-  header .coin1{margin:0 4px;padding:0 10px;min-height:34px}
+  header .coin1{margin:0 4px;padding:0 10px;min-height:40px}
   #dock{padding:12px}
   .controls{flex-wrap:wrap;gap:4px}
   #ask{margin-left:auto;min-width:84px;padding:0 16px}
@@ -383,6 +383,27 @@ header{view-transition-name:head}
   .prompt label{display:none}
   #boot pre{font-size:16px}
 }
+/* one button for all pages, where the header has no room for them */
+header .all{gap:8px}
+header .all svg{filter:drop-shadow(0 2px 0 var(--near))}
+@media (min-width:761px){header .all{display:none}}
+@media (max-width:760px){#portal,header [data-links]{display:none!important}}
+#pages{width:100%;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+#pages .top{align-items:center;margin-bottom:6px}
+#pages .top strong{padding-left:10px;font:900 24px/1 var(--title)}
+#pages nav{display:grid}
+#pages nav a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:clamp(52px,calc((100dvh - 100px)/10),70px);padding:0 10px;margin:0 -10px 0 0;border-top:2px solid color-mix(in srgb,var(--hl) 12%,transparent)}
+#pages nav b{font-size:21px}
+#pages nav span{font-size:16px;color:var(--soft);text-align:right}
+#pages nav a:is(:hover,:active){background:color-mix(in srgb,var(--hl) 8%,transparent)}
+#pages nav [aria-current]{color:var(--acc)}
+#pages[open]{animation:pages .28s steps(6)}
+#pages[open] nav a{animation:row .3s steps(5) backwards}
+#pages[open] nav a:nth-child(n+3){animation-delay:.05s}
+#pages[open] nav a:nth-child(n+6){animation-delay:.1s}
+#pages[open] nav a:nth-child(n+9){animation-delay:.15s}
+@keyframes pages{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes row{from{opacity:0;transform:translateX(-24px)}}
 /* no room for news on a phone that lies on its side */
 @media (max-height:480px){:root:has(news-band){--band:0px} news-band{display:none}}
 @media (max-width:600px){news-band a{font-size:15px}.run b{margin-left:30px}}

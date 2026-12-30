@@ -13,6 +13,11 @@
 /* ---------------- the chests ---------------- */
 [data-world=hoard] .page h1{min-height:clamp(210px,38vh,400px);font-size:clamp(36px,8.2cqi,74px)}
 .vault section{margin:0 0 60px;scroll-margin-top:16px}
+#deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px;margin:22px 0 26px;padding:0;list-style:none}
+#deal[hidden]{display:none}
+#deal li{padding:12px 0 0;border-top:4px solid var(--acc);text-wrap:balance}
+#deal b{display:block;margin-bottom:4px;font:900 clamp(30px,4.4cqi,46px)/1 var(--title);color:var(--acc)}
+#odds{padding-top:18px}
 #stage{position:relative;height:clamp(440px,68cqi,580px);margin:4px calc(-1*var(--pad)) 0!important;overflow:hidden;background:radial-gradient(60% 46% at 50% 66%,color-mix(in srgb,var(--glow,var(--top)) 70%,var(--panel)),var(--panel));transition:--glow .4s;--glow:var(--top)}
 #stage[data-tier="0"]{--glow:#46536a}#stage[data-tier="1"]{--glow:#22618c}#stage[data-tier="2"]{--glow:#2c3fb0}#stage[data-tier="3"]{--glow:#a35c0c}#stage[data-tier="4"]{--glow:#d29a1a}
 #chest{position:absolute;inset:0;image-rendering:pixelated}
@@ -75,8 +80,6 @@
 .rung .chance{margin:0;font-size:20px;align-self:end}
 .rung .chance b{font:800 32px/1 var(--title)}
 .rung .soft{margin:0;grid-column:2/-1;font-size:17px;align-self:start}
-.soon{margin:26px 0 0;padding:16px 20px;background:var(--lift);max-width:68ch}
-.soon b{display:inline-block;margin-right:10px;padding:1px 10px;background:var(--low);color:var(--panel);font-weight:700}
 .vault .two li{padding-left:22px;position:relative}
 .vault .two li::before{content:'';position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--low)}
 .vault .two>:last-child li::before{background:var(--acc)}
@@ -165,7 +168,7 @@
 #look .top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 0 26px;color:var(--soft)}
 #look .top button{min-height:44px;padding:0 12px;color:var(--hl)}
 #look .top button:hover{color:var(--acc)}
-#look .open{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:0 40px;padding:8px 30px 30px}
+#look .open{overflow-x:clip;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:0 40px;padding:8px 30px 30px}
 .hero1{position:relative;isolation:isolate;padding:22px 26px;align-self:start}
 #look .xcard{width:100%;max-width:380px;margin:0 auto}
 .rank{margin:0;color:var(--tint);font-weight:700}
@@ -206,6 +209,11 @@
   .bar{grid-template-columns:1fr 1fr}.bar input{grid-column:1/-1}
   :is(#grid,.lots){grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
   .past small{margin-left:0;width:100%}
+}
+@media (max-width:640px){
+  #deal{grid-template-columns:minmax(0,1fr);gap:0}
+  #deal li{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:14px;padding:12px 0;border-top:2px solid color-mix(in srgb,var(--acc) 55%,transparent)}
+  #deal b{margin:0;font-size:27px}
 }
 @media (max-width:480px){[data-world=hoard] .page h1{min-height:400px}}
 @media (max-width:720px){

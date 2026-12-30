@@ -4,7 +4,7 @@ import { cardEl } from "./foil.js";
 import { chest } from "./chest.js";
 import { flip, loud, sfx } from "./sfx.js";
 import { count, num } from "./days.js";
-import { fillFooters } from "./links.js";
+import { fillFooters, shop } from "./links.js";
 import { open as plug } from "./connect.js";
 import { fire, pop, press } from "./pop.js";
 import { api, begin, button, during, h, plain, say, sign, sleep, x } from "./xchain.js";
@@ -17,6 +17,11 @@ fillFooters();
 
 let times = 1, line = [], shown = [], real = false, playing = false, rush = false; // line: cards still to come out, shown: cards that did
 const box = chest($("#chest"));
+
+/** The way to the coin, for somebody who does not have enough of it. */
+const get = (main) => { const to = shop(); return to ? [h("a", { className: main ? "main" : "", href: to, target: "_blank", rel: "noopener", textContent: "Get $OFFMODEL" })] : []; };
+/** The chance that at least one of five chests holds one of these tiers, with what is inside right now. */
+const luck = (left, tiers) => { const all = left.reduce((a, b) => a + b, 0), good = tiers.reduce((a, t) => a + left[t], 0); return all < 5 ? (all ? good / all : 0) : 1 - Array.from({ length: 5 }, (_, k) => Math.max(0, all - good - k) / (all - k)).reduce((a, b) => a * b, 1); };
 
 /* ---------------- the show ---------------- */
 const pips = () => { const all = shown.length + line.length; $("#pips").replaceChildren(...shown.map((id) => h("li", { className: `t${tierOf(id)}` })), ...line.map(() => h("li"))); $("#pips").hidden = all < 2; };
@@ -55,7 +60,7 @@ async function finish() {
   hand.replaceChildren(h("h2", { tabIndex: -1, textContent: real ? `${count(shown.length, "card")} for you` : x.state?.open ? "What these chests could have given" : "What you would have drawn" }),
     h("ul", { className: "fan" }, ...best.map((id) => h("li", {}, h("a", { href: `market.html#${id}` }, cardEl(id), h("span", { textContent: deck()[id].name }), h("small", { textContent: TIERS[tierOf(id)].name }))))),
     h("p", { className: real ? "" : "soft", textContent: real ? "They are in your wallet. Stake them for free answers, or put them up for sale." : "This was practice, with all 1,000 cards inside. Nothing was burned, none of these cards is yours, and the real odds are further down." }),
-    ...(real ? [h("div", { className: "go" }, h("a", { className: "main", href: "market.html#mine", textContent: "See your cards" }))] : []));
+    ...(real ? [h("div", { className: "go" }, h("a", { className: "main", href: "market.html#mine", textContent: "See your cards" }))] : x.state?.open && x.state.rest > 0 ? [h("div", { className: "go" }, button(`Open real ones for ${num(cost(1))}`, () => { $("#bench").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); $("#bench .main")?.focus({ preventScroll: true }); }, true))] : []));
   stage(); bench();
   if (keys) hand.querySelector("h2").focus({ preventScroll: true }); // the button that had the focus is gone
 }
@@ -100,12 +105,13 @@ function rules() {
       h("div", { className: "pyre", ariaHidden: "true" }, h("b", { textContent: num(each) }), fire(h("canvas"))),
       title,
       h("ul", {},
+        h("li", {}, h("b", { textContent: `${lot(1) === 1 ? "One chest, one card" : `${lot(1)} chests, ${lot(1)} cards`}.` }), ` No chest is empty. Every card is an NFT you keep, sell or stake for free answers.`),
         h("li", {}, h("b", { textContent: "Hold them first." }), ` Your wallet must hold ${num(each)} $OFFMODEL, and a little ETH for the network fee.`),
         h("li", {}, h("b", { textContent: "They will be burned." }), " The coins are gone for good. Nobody can give them back."),
         h("li", {}, h("b", { textContent: "The card is chance." }), " Each chest holds one Model NFT, and most of them are Common.")),
       ...(own === null ? [] : [h("p", { className: "purse" }, "You hold ", h("b", { textContent: `${num(own)} $OFFMODEL` }), own >= each ? "." : `. ${num(each - own)} are missing.`)]),
       ...(s.open ? [] : [h("p", { className: "fine", textContent: "The chests are not open yet, so nobody can burn anything today. Practice chests are free." })]),
-      h("div", { className: "go" }, ...(s.open ? [press("yes", "I understand", true), press("try", "Practise first")] : [press("try", "Try a practice chest", true), press("", "Close")])));
+      h("div", { className: "go" }, ...(s.open ? [press("yes", "I understand", true), press("try", "Practise first"), ...(own !== null && own < each ? get() : [])] : [press("try", "Try a practice chest", true), press("", "Close")])));
     terms = null;
     if (go === "yes") tell("yes");
     if (go === "try") practice();
@@ -169,8 +175,8 @@ function bench() {
     if (x.asked) go.append(button("Try again", () => x.again?.(), true));
   }
   else if (!s.open) {
-    rows.push(h("p", { className: "big", textContent: "The chests are still shut." }), h("p", { textContent: "They open after $OFFMODEL has launched on Pons and the xMODEL contract is live. Until then nobody can buy a chest or a card, here or anywhere else." }));
-    go.append(Object.assign(button(shown.length ? "Practise again" : "Try a practice chest", practice, true)));
+    rows.push(h("p", { className: "big", textContent: `Have ${num(s.price || 100_000)} $OFFMODEL ready.` }), h("p", { textContent: "That opens the first five chests as soon as $OFFMODEL has launched on Pons and the card contract is live. The chests are still shut until then, and practice is free." }));
+    go.append(button(shown.length ? "Practise again" : "Try a practice chest", practice, true), ...get());
   } else if (x.unsure) {
     rows.push(h("p", { textContent: "The site could not say whether you are signed in." }));
     go.append(button("Try again", () => x.again?.(), true));
@@ -201,7 +207,7 @@ function bench() {
     else {
       rows.push(h("p", { className: "purse" }, "You hold ", h("b", { textContent: `${num(Math.floor(m.own))} $OFFMODEL` }), can ? `, enough for ${count(lot(can), "chest")}${can === 4 ? " at a time" : ""}.` : lot(1) === 5 ? `. Five chests cost ${num(each)}.` : `. The last ${count(lot(1), "chest")} cost ${num(each)}.`));
       const bar = h("i"); bar.style.width = `${Math.min(100, (m.own / each) * 100)}%`;
-      if (!can) rows.push(h("div", { className: "meter", role: "img", ariaLabel: `${Math.floor((m.own / each) * 100)}% of the price` }, bar));
+      if (!can) rows.push(h("div", { className: "meter", role: "img", ariaLabel: `${Math.floor((m.own / each) * 100)}% of the price` }, bar)), go.append(...get(true));
       else {
         if (can > 1) rows.push(h("div", { className: "steps", role: "group", ariaLabel: "How many chests" }, ...Array.from({ length: can }, (_, i) => { const b = button(`${lot(i + 1)}`, () => { times = i + 1; bench(); }, false, x.busy); b.setAttribute("aria-pressed", String(times === i + 1)); b.setAttribute("aria-label", `${lot(i + 1)} chests`); return b; })));
         const enough = m.allowed >= cost(times);
@@ -222,11 +228,13 @@ function ladder() {
   const s = x.state, lost = !s && x.asked, left = s?.left || TIERS.map((t) => t.count), all = left.reduce((a, b) => a + b, 0), out = SUPPLY - all, unopened = s ? s.sold - s.minted : 0;
   $("#oddsNote").textContent = lost ? "The chain did not answer. These are the odds with every card still inside, not the ones right now." : `${out ? `${num(all)} of ${num(SUPPLY)} cards can still be won.` : `All ${num(SUPPLY)} cards can still be won.`} Every one of them is equally likely.${unopened ? ` ${count(unopened, "chest")} ${unopened === 1 ? "is" : "are"} paid for and not opened yet.` : ""}${left[4] ? " A Legendary can also be bought in the market. It leaves the chests then, and the chance of one falls." : ""}`;
   $("[data-price]").textContent = num(s?.price || 100_000);
+  $("[data-luck]").textContent = `${Math.floor(luck(left, [2, 3, 4]) * 100)}%`;
+  $("#deal").hidden = Boolean(s?.open && s.rest < 5);
   if (s?.open && s.rest <= 0) $(".vault .lead").textContent = "All chests are sold. Each one held one of a thousand xMODEL cards.";
   const at = $("#ladder");
   if (!at.childElementCount) at.replaceChildren(...[4, 3, 2, 1, 0].map((t, i) => h("div", { className: `rung t${t}` }, h("div", { className: "faces" }, ...FACES[i].map((id) => cardEl(id))), h("h3", { textContent: TIERS[t].name }), h("p", { className: "chance" }), h("p", { className: "soft" }))));
   [4, 3, 2, 1, 0].forEach((t, i) => {
-    const p = all ? left[t] / all : 0, five = all >= 5 ? 1 - Array.from({ length: 5 }, (_, k) => (all - left[t] - k) / (all - k)).reduce((a, b) => a * Math.max(0, b), 1) : p, pct = (v) => `${(v * 100).toLocaleString("en-US", v < 0.1 ? { maximumFractionDigits: 1 } : { maximumFractionDigits: 0 })}%`;
+    const p = all ? left[t] / all : 0, five = luck(left, [t]), pct = (v) => `${(v * 100).toLocaleString("en-US", v < 0.1 ? { maximumFractionDigits: 1 } : { maximumFractionDigits: 0 })}%`;
     at.children[i].querySelector(".chance").replaceChildren(h("b", { textContent: pct(p) }), " a chest");
     at.children[i].querySelector(".soft").textContent = `${left[t]} of ${TIERS[t].count} left. Chance of at least one when you open five: ${pct(five)}.`;
   });

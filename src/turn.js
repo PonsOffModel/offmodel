@@ -27,15 +27,27 @@ if (screen.width < 290 && screen.height < 340 && /^\/(index(\.html)?)?$/.test(lo
 customElements.define("news-band", class extends HTMLElement {
   connectedCallback() {
     if (this.firstChild) return;
-    const NEWS = [["Upcoming", "The Model NFT listing, planned for January 2027 and not confirmed yet"], ["Model NFT", "1,000 cards, 10 of them Legendary"]], SECS = 44;
-    const a = document.createElement("a"), run = document.createElement("span");
-    a.href = "nft.html#soon";
-    a.setAttribute("aria-label", NEWS.map((n) => n.join(": ")).join(". "));
+    const SECS = 44, CARDS = ["Model NFT", "1,000 cards, 10 of them Legendary"], a = document.createElement("a"), run = document.createElement("span");
+    a.href = "market.html";
     run.className = "run";
     run.ariaHidden = "true";
     // the same words twice over, each half wider than any screen; where it stands follows the clock, so it runs on from page to page
     run.style.animationDelay = `-${((Date.now() / 1000) % SECS).toFixed(2)}s`;
-    for (let i = 0; i < 8; i++) for (const [tag, text] of NEWS) { const b = document.createElement("b"); b.textContent = tag; run.append(b, text); }
+    const tell = (open) => {
+      const news = open ? [["Live", "NFT Market live now"], CARDS] : [["NFT Market", "See every card before the first chest opens"], CARDS];
+      a.setAttribute("aria-label", news.map((n) => n.join(": ")).join(". "));
+      run.replaceChildren();
+      for (let i = 0; i < 8; i++) for (const [tag, text] of news) { const b = document.createElement("b"); b.textContent = tag; run.append(b, text); }
+    };
+    // it says "live" from the moment the contract is on the chain, and not before
+    let open = false;
+    try { open = localStorage.getItem("market") === "open"; } catch { /* private window */ }
+    tell(open);
+    fetch("/api/xmodel").then((r) => (r.ok ? r.json() : null)).then((x) => {
+      if (!x || Boolean(x.open) === open) return;
+      tell(Boolean(x.open));
+      try { localStorage.setItem("market", x.open ? "open" : "shut"); } catch { /* private window */ }
+    }).catch(() => {});
     a.append(run);
     this.append(a);
   }

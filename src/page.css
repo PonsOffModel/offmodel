@@ -10,6 +10,7 @@ html,body{height:auto;overflow:visible}
 body{min-height:100dvh;line-height:1.6;background:linear-gradient(var(--top),var(--low) 58%,var(--near) 100%) fixed;isolation:isolate}
 [data-world=spine] body{background:linear-gradient(var(--top),var(--near)) fixed}
 #back{z-index:-1;image-rendering:pixelated}
+html{overflow-x:hidden} /* a card that flies in must not widen a phone */
 header,news-band{position:absolute}
 header{padding-inline:var(--pad)}
 header [aria-current]{color:var(--acc)}
@@ -272,9 +273,5 @@ body>.foot{padding:0 var(--pad) 34px;background:var(--panel)}
   header [data-links]{order:3;width:100%;flex-wrap:wrap;gap:0;margin-left:-10px}
   .page h1{padding-top:calc(142px + var(--band))}
 }
-@media (max-width:480px){
-  header [data-links]{margin-left:-3px}
-  header [data-links]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 2*var(--pad));margin-inline:calc(-1*var(--pad));padding-inline:calc(var(--pad) - 6px);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 34px),transparent)}
-  header [data-links] a{padding:0 7px;font-size:15px;flex:none}
-  .page h1{min-height:330px;padding-top:calc(180px + var(--band))}
-}
+@media (max-width:760px){.page h1{padding-top:calc(108px + var(--band))}}
+@media (max-width:480px){.page h1{min-height:290px;padding-top:calc(124px + var(--band))}}

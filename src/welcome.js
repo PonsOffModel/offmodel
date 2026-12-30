@@ -41,7 +41,7 @@ async function showCards(launched) {
   const fan = h("div", { className: "trio", ariaHidden: "true" }, h("i", { className: "beams" }), ...[20, 1, 60].map((id) => cardEl(id, { now: true, far: 14 })));
   const go = await pop("cards", title, fan, title,
     h("ul", { className: "ranks" }, ...[4, 3, 2, 1, 0].map((t) => h("li", { className: `r${t}` }, h("b", { textContent: num(TIERS[t].count) }), ` ${TIERS[t].name}`))),
-    ...words, h("p", { className: "next" }, h("b", { textContent: "Upcoming" }), " A listing of all 1,000 Model NFTs, planned for January 2027. It is not confirmed yet."), h("div", { className: "go" }, ...(gone ? [press("market", "Go to the market", true)] : [press("nft", state?.open ? "Open chests" : state ? "Try a practice chest" : "See Model NFT", true), press("market", "See all cards")]), press("", "Not now")));
+    ...words, ...(state?.open ? [h("p", { className: "next" }, h("b", { textContent: "NFT Market live now" }))] : []), h("div", { className: "go" }, ...(gone ? [press("market", "Go to the market", true)] : [press("nft", state?.open ? "Open chests" : state ? "Try a practice chest" : "See Model NFT", true), press("market", "See all cards")]), press("", "Not now")));
   if (go) location.href = go === "nft" ? "nft.html" : "market.html";
 }
 

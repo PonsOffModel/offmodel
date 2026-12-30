@@ -1,6 +1,6 @@
 // "Connect wallet", the same button and the same drawer on every page. Robinhood Wallet comes first, whether it is
 // this browser itself, an app on this phone, or an app on a phone lying next to the computer.
-import { h } from "./links.js";
+import { h, LINKS } from "./links.js";
 import { ROBINHOOD, discover, explain, post, signIn } from "./wallet.js";
 import { again, code, follow, onPhone, pair } from "./phone.js";
 
@@ -29,7 +29,7 @@ function label() {
 /** The glowing $OFFMODEL in every header. Until the coin is launched it explains the economy, afterwards it opens the coin. */
 function coin() {
   if (!/^0x[0-9a-fA-F]{40}$/.test(offer.token || "")) return;
-  for (const a of document.querySelectorAll("[data-coin]")) Object.assign(a, { href: `https://dexscreener.com/robinhood/${offer.token}`, target: "_blank", rel: "noopener" });
+  for (const a of document.querySelectorAll("[data-coin]")) Object.assign(a, { href: LINKS.buy || `https://dexscreener.com/robinhood/${offer.token}`, target: "_blank", rel: "noopener" });
 }
 /** The server has the last word on who is signed in; pages pass on what it said. */
 export function known(me) {
