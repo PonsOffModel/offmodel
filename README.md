@@ -21,8 +21,15 @@
 
 This was written on 30 December 2026.
 
-- The site is live. $OFFMODEL has not launched, and the xMODEL contract is not on the chain. A coin or a card with that name today is not ours.
-- Until then nobody can burn anything, the chests are practice, and every page says so.
+- The site is live, $OFFMODEL has launched on Pons, and the chests and the market are open. Both contracts are on Robinhood Chain (id 4663):
+
+  | | Address |
+  | --- | --- |
+  | $OFFMODEL | [`0x4ea2C904E21B06149A81613ecb750074A327BEfB`](https://robinhoodchain.blockscout.com/address/0x4ea2C904E21B06149A81613ecb750074A327BEfB) |
+  | xMODEL cards | [`0x21827077ba8ccFf99Fbf6f740FaDB140553EAe63`](https://robinhoodchain.blockscout.com/address/0x21827077ba8ccFf99Fbf6f740FaDB140553EAe63) |
+
+  A coin or a card with our name at any other address is not ours.
+- The account on X is [@PonsOffModel](https://x.com/PonsOffModel). It announces every opened chest by itself (`lib/herald.js`).
 - No outside firm has audited the contract. Its tests are in [contracts/test](contracts/test).
 - A card or a coin may end up worth nothing. Nothing here is investment advice.
 
@@ -68,7 +75,7 @@ A Legendary that nobody owns yet can also be bought directly, from 2 ETH. The co
 
 `contracts/src/XModel.sol` is everything in one contract: 1,000 cards, the chests that cost burned $OFFMODEL, Legendary cards bought directly for ETH, staking and the market. [contracts/README.md](contracts/README.md) says how it works, how to test it and how to deploy it. The site only reads it and prepares transactions; the visitor's wallet signs all of them.
 
-To open the chests: launch $OFFMODEL, deploy the contract from your own wallet at `/deploy`, then set `OFFMODEL_TOKEN` and `XMODEL_ADDRESS` and redeploy.
+To open chests on a copy of your own: launch a coin, deploy the contract from your own wallet at `/deploy`, then set `OFFMODEL_TOKEN` and `XMODEL_ADDRESS` and redeploy.
 
 - Every card is drawn from its number by `src/card.js`, in the browser and in `api/x.js`. The contract holds a fingerprint of all thousand, so do not change that file once the contract is on the chain: `node contracts/build.mjs --check` tells whether anything moved.
 - A staked card gives five answers once every seven days, when they are collected (`STAKE`, `WEEK` in `lib/xmodel.js`). The week is counted per card in the database (`xm:` keys), so passing a card around does not make more answers.
