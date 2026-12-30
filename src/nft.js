@@ -125,11 +125,11 @@ const [orders_, setOrders] = drawer(UNSEEN), [sent, setSent] = drawer(SENT);
 const kept = () => orders_() || [], keep = (list) => { const l = [...new Set(list)].slice(-12); setOrders(l.length ? l : null); };
 const clock = () => Date.now() + (x.mine?.now ? x.mine.now - x.mine.seen : 0);
 const allow = () => during(draw, async () => { await sign({ what: "approve", times }, "Sent. Waiting until the contract may burn that much."); say("Done. Now you can burn them."); });
-const pay = () => { const n = times, price = x.state.price; return during(draw, async () => {
-  const r = await sign({ what: "pay", times: n, price }, "Burning. The chests are on their way.", (hash) => setSent({ hash, at: Date.now() }));
+const pay = () => { const n = times, { price, taken } = x.state, burned = cost(n), got = lot(n); return during(draw, async () => {
+  const r = await sign({ what: "pay", times: n, price, taken }, "Burning. The chests are on their way.", (hash) => setSent({ hash, at: Date.now() }));
   if (r.order !== null) keep([...kept(), r.order]);
   setSent(null);
-  say(`${num(price * n)} $OFFMODEL burned. ${n * 5} chests are yours.`);
+  say(`${num(burned)} $OFFMODEL burned. ${count(got, "chest")} ${got === 1 ? "is" : "are"} yours.`);
 }); };
 /** A payment that was sent just before the page was closed: its chests must not be forgotten. */
 async function recall() {
