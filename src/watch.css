@@ -1,0 +1,49 @@
+/* The wrist: one narrow column, padded so that a round glass cuts nothing off. */
+@font-face{font-family:'Tektur';src:url(tektur.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Chakra Petch';src:url(chakra-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{color-scheme:dark;--acc:#ffe14a;--ground:#04081c;--hl:#f7f1de;--soft:#b3b3b4;--lift:#1b2140}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--hl);font:500 17px/1.35 'Chakra Petch','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit;border:0;border-radius:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{display:flex;flex-direction:column;align-items:center;padding:7vw 13vw 24vw;text-align:center;outline:0}
+#face{width:42px;height:52px;transition:transform .12s steps(2)}
+#face.say{transform:translateY(-3px) scale(1.05)}
+#face.chew{animation:chew .34s steps(2) infinite alternate}
+@keyframes chew{to{transform:translateY(4px)}}
+#said{margin:5px 0 8px;font-size:18px;overflow-wrap:anywhere;text-wrap:pretty}
+form{width:100%;display:grid;grid-template-columns:auto 1fr;gap:8px}
+#q{grid-column:1/-1;width:100%;height:46px;padding:0 10px;text-align:center;font-size:17px;background:var(--lift)}
+#q::placeholder{color:var(--hl);opacity:.75}
+#mic{width:56px;height:48px;display:grid;place-items:center;background:var(--lift);cursor:pointer}
+#mic svg{width:28px;height:32px;fill:currentColor;shape-rendering:crispEdges}
+#mic.on{background:var(--acc);color:var(--ground);animation:hear .5s steps(2) infinite alternate}
+@keyframes hear{to{background:var(--hl)}}
+#mic[hidden]+#go{grid-column:1/-1}
+#go{height:48px;font-size:20px;background:var(--acc);color:var(--ground);cursor:pointer}
+#go:disabled{opacity:.6}
+#left{margin:10px 0 0;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.plain{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;background:none;color:var(--hl);font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#more{margin:-6px 0 6px;color:var(--acc)}
+#tongues{margin:-4px 0 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+#mic:disabled{opacity:.6}
+aside{display:none}
+
+/* anywhere bigger the same page sits in a watch */
+@media (min-width:300px){
+  body{min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px 72px;padding:56px 24px}
+  .case{position:relative;padding:18px;border-radius:50%;background:#2c3ea6;box-shadow:inset -10px -10px 0 #1c2872,inset 10px 10px 0 #e9e3cf}
+  .case::before,.case::after{content:"";position:absolute;z-index:-1;left:22%;right:22%;height:64px;background:linear-gradient(90deg,#e9e3cf 50%,#2c3ea6 50%)}
+  .case::before{top:-40px}
+  .case::after{bottom:-40px}
+  main{width:264px;height:264px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:50%;background:var(--ground);padding:26px 36px 70px}
+  #face{width:52px;height:64px}
+  #full{display:none}
+  aside{display:block;max-width:400px}
+  h1{margin:0 0 12px;font:900 40px/1 'Tektur','Chakra Petch',sans-serif}
+  aside p{margin:0 0 12px;font-size:18px;text-wrap:pretty}
+  aside a{color:var(--acc);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rest{display:block;margin-top:10px;font-size:16px;text-align:left;white-space:pre-line}

@@ -1,0 +1,45 @@
+/* the windows that greet a visitor, and the one with the rules of a chest; src/pop.js builds them */
+.pop{inset:0;margin:auto;height:fit-content;max-height:calc(100dvh - 20px);width:min(560px,calc(100% - 24px));padding:0;overflow:hidden auto;text-align:center;box-shadow:0 0 0 4px var(--acc),0 0 60px color-mix(in srgb,var(--acc) 34%,transparent)}
+.pop[open]{animation:pop .36s steps(8)}
+@keyframes pop{from{transform:scale(.72);opacity:0}70%{transform:scale(1.03)}}
+.pop::backdrop{background:color-mix(in srgb,var(--near) 72%,transparent)}
+.pop form{display:grid;justify-items:center;padding:28px clamp(18px,5vw,40px) 26px}
+.pop h2{margin:16px 0 8px;font:900 clamp(27px,6.4vw,38px)/1.05 var(--title);text-wrap:balance}
+.pop p{margin:0 0 12px;max-width:44ch;text-wrap:pretty}
+.pop .fine{font-size:16px;color:var(--soft)}
+.pop .next{padding:10px 14px;background:var(--lift);font-size:17px}
+.pop .next b{display:inline-block;margin-right:8px;padding:0 9px;background:var(--acc);color:var(--panel);font-weight:700}
+.pop .purse{font-size:21px}
+.pop .purse b{color:var(--acc)}
+.pop .go .main{text-decoration:none}
+.pop .go{align-items:center;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin:10px 0 0}
+.pop .go button:not(.main){min-height:48px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+.pop .go button:not(.main):hover{color:var(--acc)}
+/* the price of a chest, on fire */
+.pyre{position:relative;display:grid;place-items:end center;width:100%;height:132px;margin:-6px 0 4px;isolation:isolate}
+.pyre b{font:900 clamp(56px,15vw,88px)/1 var(--title);color:var(--acc);text-shadow:0 5px 0 #7a3a08;padding-bottom:16px}
+.pyre canvas{position:absolute;inset:auto 0 0;width:100%;height:112px;image-rendering:pixelated;mix-blend-mode:screen;pointer-events:none}
+.terms h2 b{color:var(--acc);white-space:nowrap}
+.terms ul{display:grid;gap:10px;margin:6px 0 16px;padding:0;list-style:none;text-align:left}
+.terms li{position:relative;padding-left:26px}
+.terms li::before{content:'';position:absolute;left:0;top:.42em;width:12px;height:12px;background:var(--acc)}
+.terms li b{color:var(--acc);font-weight:700}
+/* his head, a line of current, and the wallet */
+.link{display:flex;align-items:center;gap:14px;height:104px}
+.link img{width:92px;height:92px;image-rendering:pixelated}
+.link img:last-child{width:76px;height:76px;image-rendering:auto}
+.link i{width:clamp(70px,20vw,130px);height:8px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 20px);animation:flow .7s steps(5) infinite}
+@keyframes flow{to{background-position:20px 0}}
+.trio{position:relative;isolation:isolate;width:100%;height:236px;margin-top:-6px}
+.trio .xcard{position:absolute;width:148px;left:calc(50% - 74px);top:12px}
+.trio .xcard:nth-of-type(1){translate:-66% 8%;rotate:-12deg;z-index:-1;scale:.88}
+.trio .xcard:nth-of-type(3){translate:66% 8%;rotate:12deg;z-index:-1;scale:.88}
+.trio .xcard:nth-of-type(2){animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px)}}
+.beams{position:absolute;inset:-70% -10%;z-index:-2;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--acc) 46%,transparent) 0 9deg,transparent 9deg 22.5deg);mask:radial-gradient(closest-side,#000,transparent 74%);-webkit-mask:radial-gradient(closest-side,#000,transparent 74%);animation:beams 30s linear infinite}
+@keyframes beams{to{rotate:360deg}}
+.ranks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:2px 0 12px;padding:0;list-style:none;font-size:16px}
+.ranks b{font-weight:700}
+.ranks .r4{color:#ffe14a}.ranks .r3{color:#f5a524}.ranks .r2{color:#93a5ff}.ranks .r1{color:#7cc7f2}.ranks .r0{color:#cbd5e1}
+@media (max-height:640px){.trio{height:176px}.trio .xcard{width:104px;left:calc(50% - 52px)}.link{height:70px}.link img{width:62px;height:62px}.pop form{padding-block:16px}}
+@media (prefers-reduced-motion:reduce){.beams,.link i,.trio .xcard{animation:none!important}}

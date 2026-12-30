@@ -1,0 +1,35 @@
+/* the cards: src/foil.js builds them, src/card.js draws them */
+.xcard{--gleam:#fff6c8;position:relative;display:block;width:100%;aspect-ratio:160/224;perspective:900px;touch-action:pan-y;--e:cubic-bezier(.2,.8,.2,1)}
+.xturn{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--e)}
+.held .xturn{transition-duration:.09s}
+.xface,.xrear{position:absolute;inset:0;transform-style:preserve-3d;backface-visibility:hidden}
+.xrear{transform:rotateY(180deg);background:center/100% 100%;image-rendering:pixelated}
+.xcard:not(.on) .xface{background:var(--lift);clip-path:polygon(4% 0,96% 0,100% 3%,100% 97%,96% 100%,4% 100%,0 97%,0 3%)}
+.xface canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:transform .4s var(--e)}
+.held .xhead{transform:translateZ(38px)}
+.held .xframe{transform:translateZ(10px)}
+.held .xworld{transform:translateZ(-12px)}
+.t0{--gleam:#cbd5e1}.t1{--gleam:#dcf2ff}
+/* light that runs over the gold, in hard steps like everything else here */
+.xfoil,.xglare{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.xfoil{mask:center/100% 100% no-repeat;-webkit-mask:center/100% 100% no-repeat;mix-blend-mode:plus-lighter;transform:translateZ(39px)}
+.xfoil b{position:absolute;inset:-20% -160%;background:linear-gradient(112deg,transparent 41%,color-mix(in srgb,var(--gleam) 25%,transparent) 41% 44%,color-mix(in srgb,var(--gleam) 78%,transparent) 44% 49%,color-mix(in srgb,var(--gleam) 34%,transparent) 49% 51%,transparent 51% 53%,color-mix(in srgb,var(--gleam) 40%,transparent) 53% 54.5%,transparent 54.5%);transform:translateX(-46%);animation:foil 5.4s linear infinite paused}
+.t2 .xfoil b{animation-duration:4.4s}
+.t3 .xfoil b{animation-duration:3.4s}
+.t4 .xfoil b{animation-duration:2.6s}
+.live .xfoil b{animation-play-state:running}
+@keyframes foil{0%{transform:translateX(-46%)}62%,100%{transform:translateX(46%)}}
+.xglare{opacity:0;transform:translateZ(40px);background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff70,#ffffff18 26%,transparent 52%);mix-blend-mode:plus-lighter;transition:opacity .2s;clip-path:polygon(4% 0,96% 0,100% 3%,100% 97%,96% 100%,4% 100%,0 97%,0 3%)}
+.held .xglare{opacity:1}
+.t0.held .xglare{opacity:.55}
+/* a glint: four points, on and off */
+.xface s{position:absolute;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;pointer-events:none;background:linear-gradient(#fff,#fff) center/100% 9%,linear-gradient(#fff,#fff) center/9% 100%,linear-gradient(var(--gleam),var(--gleam)) center/46% 26%,linear-gradient(var(--gleam),var(--gleam)) center/26% 46%;background-repeat:no-repeat;opacity:0;transform:translateZ(42px) scale(.2);animation:glint 4.2s steps(8) infinite paused}
+.live .xface s{animation-play-state:running}
+@keyframes glint{0%,74%,100%{opacity:0;transform:translateZ(42px) scale(.2)}82%{opacity:1;transform:translateZ(42px) scale(1)}92%{opacity:.8;transform:translateZ(42px) scale(.55)}}
+/* the ten breathe light around themselves */
+.xcard.t4::before,.xcard.t3::before{content:'';position:absolute;inset:-7%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 60%,transparent),transparent);opacity:.35;animation:halo 3.2s ease-in-out infinite alternate paused}
+.xcard.t3::before{opacity:.16}
+.xcard.t4.live::before{animation-play-state:running}
+.xcard.t3::before{animation:none}
+@keyframes halo{to{opacity:.75;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.xfoil b,.xface s,.xcard.t4::before{animation:none}.xface s{opacity:.7;transform:translateZ(42px) scale(.6)}.xfoil b{transform:none}.xturn,.xface canvas{transition:none}}
