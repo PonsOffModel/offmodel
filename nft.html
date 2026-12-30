@@ -2,7 +2,7 @@
 <html lang="en" data-world="hoard">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1,minimum-scale=1, viewport-fit=cover">
 <title>Model NFT | OFFMODEL</title>
 <meta name="description" content="Burn $OFFMODEL, open five chests, draw one of a thousand xMODEL cards. The odds are written on the lid.">
 <meta name="theme-color" content="#1a1140">
@@ -30,7 +30,12 @@
 <main class="page line vault">
   <h1>He keeps a thousand faces in here</h1>
   <div class="sheet line">
-  <p class="lead">Burn <b data-price>100,000</b> $OFFMODEL and open five chests. Each one holds one of a thousand xMODEL cards, and every card is an NFT.</p>
+  <p class="lead">Burn <b data-price>100,000</b> $OFFMODEL, open five chests, keep five NFTs. No chest is empty.</p>
+  <ul id="deal" aria-label="What five chests give you">
+    <li><b>5 cards</b> out of a set of 1,000, in your own wallet</li>
+    <li><b data-luck>63%</b> chance that one of the five is Rare or better</li>
+    <li><b>25 answers</b> free every seven days, if you stake all five</li>
+  </ul>
   <section id="stage" aria-label="The chest">
     <canvas id="chest" aria-hidden="true"></canvas>
     <div id="flash" aria-hidden="true"></div>
@@ -55,7 +60,6 @@
       <div><h3>Stake it and ask for free</h3><p>A staked card gives five free answers once every seven days, the first five right away. Collect them on the market, under Yours: weeks you skip do not add up. The seven days belong to the card, so one that gave answers yesterday gives none to its buyer today. It never leaves your wallet, and you can unstake it at any time.</p></div>
       <div><h3>Sell it</h3><p>Every card can be sold for ETH on the <a href="market.html">MODEL Marketplace</a>. The seller is paid in the same transaction.</p></div>
     </div>
-    <p class="soon" id="soon"><b>Upcoming</b> A listing of all 1,000 cards outside this site, planned for January 2027. It is not confirmed yet, so do not buy a chest because of it.</p>
   </section>
   <section id="rules">
     <h2>Before you burn</h2>
